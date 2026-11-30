@@ -402,7 +402,11 @@ Stand:
       Bewegung (Durchsicht 13.11.2026): Kundenlogos als eine Reihe, die mit der Seite läuft
       (`LogoStream`: nur `transform`, an die Scrollposition gebunden, steht bei reduzierter
       Bewegung als ruhiger Block; oben und unten gleich viel Luft, je eine halbe
-      Sektions-Polsterung zusätzlich zu der der Nachbarn). Hover nur hinter `(hover: hover) and (pointer: fine)`,
+      Sektions-Polsterung zusätzlich zu der der Nachbarn). Jedes Logo bekommt dieselbe Fläche
+      (seit 30.11.2026): ein Quadrat mit der Seite `--logo-side` (54 px, ab `lg` 68 px), auf das
+      Seitenverhältnis des Logos umgeformt (Breite = Seite × √Verhältnis, Höhe = Seite ÷ √Verhältnis).
+      Das Verhältnis steht je Logo in `WALL` und ist Breite ÷ Höhe der Datei; die Dateien sind
+      dafür auf das Motiv beschnitten, ein neues Logo kommt also ohne Rand. Hover nur hinter `(hover: hover) and (pointer: fine)`,
       Tastaturfokus überall. Menü und Schleier setzen beim schnellen Schließen/Öffnen dort
       fort, wo sie stehen (`--lav-menu-from`, `--lav-veil-from`). Ankerlinks und „Nach oben“
       gleiten über `glide.ts`, von der Tastatur aus springen sie. Das Stadtlicht läuft auf

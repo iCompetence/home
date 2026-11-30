@@ -363,20 +363,26 @@ function DayPrivacyLed() {
  * logo is used as a mask over a navy field. The vector logos mask as they
  * are; five logos that are a lettering on a coloured block (DHL, REWE, Miele,
  * Klett, Lucky Bike) have a one-colour version in public/logos/mono/.
+ *
+ * Every logo takes the same area, so a long lettering and a compact emblem
+ * weigh the same in the row: a square with the side --logo-side, reshaped to
+ * the logo's own ratio (width = side × √ratio, height = side ÷ √ratio). The
+ * third value is that ratio, the file's width ÷ height. It only holds while
+ * the file is cropped to the artwork, so a new logo comes without a margin.
  */
 const WALL = [
-  ['DHL', '/logos/mono/dhl.png'],
-  ['REWE', '/logos/mono/rewe.png'],
-  ['Miele', '/logos/mono/miele.png'],
-  ['Eventim', '/logos/eventim.svg'],
-  ['TUI Cruises', '/logos/tui-cruises.svg'],
-  ['TeamViewer', '/logos/teamviewer.svg'],
-  ['CEWE', '/logos/cewe.svg'],
-  ['DER Touristik', '/logos/dertouristik.svg'],
-  ['Klett', '/logos/mono/klett.png'],
-  ['Tagesspiegel', '/logos/tagesspiegel.svg'],
-  ['Pentax', '/logos/pentax.svg'],
-  ['Lucky Bike', '/logos/mono/luckybike.png'],
+  ['DHL', '/logos/mono/dhl.png', 6.957],
+  ['REWE', '/logos/mono/rewe.png', 3.767],
+  ['Miele', '/logos/mono/miele.png', 5.514],
+  ['Eventim', '/logos/eventim.svg', 3.422],
+  ['TUI Cruises', '/logos/tui-cruises.svg', 4.438],
+  ['TeamViewer', '/logos/teamviewer.svg', 4.401],
+  ['CEWE', '/logos/cewe.svg', 4.162],
+  ['DER Touristik', '/logos/dertouristik.svg', 1.148],
+  ['Klett', '/logos/mono/klett.png', 2.046],
+  ['Tagesspiegel', '/logos/tagesspiegel.svg', 7.186],
+  ['Pentax', '/logos/pentax.svg', 5.139],
+  ['Lucky Bike', '/logos/mono/luckybike.png', 7.236],
 ] as const;
 
 /** Sideways travel of the logo row per pixel of page scroll. */
@@ -424,23 +430,27 @@ function LogoStream() {
     };
   }, []);
 
-  const logo = (name: string, src: string, copy: boolean) => (
-    <li
-      key={copy ? `${name}-copy` : name}
-      aria-hidden={copy || undefined}
-      className={cn('mx-7 flex h-9 w-[112px] flex-none items-center justify-center lg:mx-11 lg:h-11 lg:w-[140px]', copy && 'motion-reduce:hidden')}
-    >
-      <span
-        role="img"
-        aria-label={copy ? undefined : name}
-        className="block h-full w-full bg-lav-navy/85"
-        style={{
-          WebkitMask: `url(${src}) center / contain no-repeat`,
-          mask: `url(${src}) center / contain no-repeat`,
-        }}
-      />
-    </li>
-  );
+  const logo = (name: string, src: string, ratio: number, copy: boolean) => {
+    const stretch = Math.sqrt(ratio).toFixed(4);
+    return (
+      <li
+        key={copy ? `${name}-copy` : name}
+        aria-hidden={copy || undefined}
+        className={cn('mx-7 flex-none lg:mx-11', copy && 'motion-reduce:hidden')}
+        style={{ width: `calc(var(--logo-side) * ${stretch})`, height: `calc(var(--logo-side) / ${stretch})` }}
+      >
+        <span
+          role="img"
+          aria-label={copy ? undefined : name}
+          className="block h-full w-full bg-lav-navy/85"
+          style={{
+            WebkitMask: `url(${src}) center / contain no-repeat`,
+            mask: `url(${src}) center / contain no-repeat`,
+          }}
+        />
+      </li>
+    );
+  };
 
   return (
     // A band of its own between the statement and the products, with the same
@@ -453,10 +463,10 @@ function LogoStream() {
     >
       <ul
         ref={track}
-        className="m-0 flex w-max list-none p-0 will-change-transform motion-reduce:mx-auto motion-reduce:w-full motion-reduce:max-w-frame motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-10 motion-reduce:px-[var(--section-pad-h)]"
+        className="m-0 flex w-max list-none items-center p-0 will-change-transform [--logo-side:54px] lg:[--logo-side:68px] motion-reduce:mx-auto motion-reduce:w-full motion-reduce:max-w-frame motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-10 motion-reduce:px-[var(--section-pad-h)]"
       >
-        {WALL.map(([name, src]) => logo(name, src, false))}
-        {WALL.map(([name, src]) => logo(name, src, true))}
+        {WALL.map(([name, src, ratio]) => logo(name, src, ratio, false))}
+        {WALL.map(([name, src, ratio]) => logo(name, src, ratio, true))}
       </ul>
     </section>
   );
