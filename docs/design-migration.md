@@ -38,6 +38,17 @@ danach noch aufzuräumen ist:
 - **Usercentrics-Button:** unten links statt rechts (`ConsentButtonPlacement.tsx`) und
   ausgeblendet, solange Menü, Formular-Dialog oder Bild-Zoom offen sind (`globals.css`).
   Sauberer wäre die Einstellung „links“ im Usercentrics-Admin; dann kann die Komponente weg.
+- **reCAPTCHA erst nach Einwilligung (seit 09.12.2026):** reCAPTCHA lud auf jeder Formularseite
+  von Google, bevor jemand zugestimmt hatte (Feedback zur Datenschutzerklärung, Punkt 1). Es
+  bleibt der Spam-Schutz der Formulare, lädt aber nur noch über `RecaptchaField.tsx`: mit
+  Einwilligung wie bisher, ohne sie zeigt das Formular einen Hinweis mit Button, dessen Klick
+  die Einwilligung ist. Wann Usercentrics als Einwilligung zählt, steht dort bei `consentFrom`.
+  Ein neues Formular setzt `<RecaptchaField />` über `<FormError />` und prüft vor dem Senden
+  `recaptchaAnswer(form)` (`submitNetlifyForm` tut das selbst). Kein Formular lädt das Skript
+  mehr direkt. In Usercentrics müssen „reCAPTCHA“ und „gstatic.com“ aus der essenziellen
+  Kategorie in eine mit Einwilligung (Stefan); bis dahin zählt aus dem Einwilligungsfenster
+  nur „Alles akzeptieren“. Die alten Blogseiten unter `public/blog/` haben statt ihres
+  Formulars einen Link auf die Kontaktseite, `contact-form.html` gibt es nicht mehr.
 
 Aufräumen nach dem Livegang (eigener PR, bewusst nicht im Umzug, damit der Rückweg ein Revert
 bleibt):
