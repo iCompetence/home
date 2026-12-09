@@ -105,7 +105,21 @@ export default function ContentArticleLavender({ content }: { content: ContentAr
 
   return (
     <NightPage
-      nav={<NightNav logoHref={home} bar="always" sections={sections} />}
+      nav={
+        <NightNav
+          logoHref={home}
+          bar="always"
+          sections={sections}
+          action={
+            content.navCta && {
+              label: content.navCta.label,
+              shortLabel: content.navCta.shortLabel,
+              href: siteHref(language, content.navCta.route),
+              onClick: () => trackCtaClick(`${content.ctaIdPrefix}_nav_cta`, content.navCta!.label),
+            }
+          }
+        />
+      }
       footer={
         <NightClosing
           heading={content.cta.headline}

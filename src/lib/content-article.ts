@@ -74,6 +74,8 @@ export interface ContentArticleContent {
   related: { label: string; route: string }[];
   /** Closing call to action, in the footer. */
   cta: { headline: string; text?: string; button: string; route: string };
+  /** Optional call to action in the nav bar instead of the contact button (route without language, may end in #anchor). */
+  navCta?: { label: string; shortLabel?: string; route: string };
   /** Stable prefix for CTA tracking ids, e.g. 'empco_strafe'. */
   ctaIdPrefix: string;
   /** Numbered source list, order = first reference in the text. */

@@ -230,6 +230,11 @@ const content: ContentArticleContent = {
     "button": "Zum EmpCo Audit",
     "route": "/empco-audit/"
   },
+  "navCta": {
+    "label": "Kostenlose Probeseite anfordern",
+    "shortLabel": "Probeseite anfordern",
+    "route": "/empco-audit/#form"
+  },
   "ctaIdPrefix": "empco_checkliste",
   "sources": [
     {
