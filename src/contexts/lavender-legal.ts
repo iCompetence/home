@@ -4,7 +4,8 @@
  * someone with legal training before it counts as final).
  *
  * What it states is what the site does: hosted by Netlify, forms through
- * Netlify Forms with reCAPTCHA, consent through Usercentrics. The services
+ * Netlify Forms with reCAPTCHA (loaded only after consent, RecaptchaField.tsx),
+ * consent through Usercentrics. The services
  * themselves are not listed here: the page reads them live from Usercentrics
  * (ConsentServices.tsx, settings gRxSmB1lD), with the snapshot of the last
  * build where Usercentrics cannot load. {services} in the consent section is
@@ -68,7 +69,7 @@ Wir nutzen diese Angaben, um deine Anfrage zu bearbeiten und dir zu antworten. R
 
 Die Formulare laufen technisch über unseren Hoster Netlify. Netlify nimmt deine Einsendung entgegen und schickt sie uns per E-Mail. Unsere Postfächer liegen bei Google Workspace (Google Ireland Ltd. / Google LLC). Beide Anbieter verarbeiten die Daten in unserem Auftrag. Die Übermittlung in die USA ist bei Netlify über EU-Standardvertragsklauseln abgesichert, bei Google über das EU-US Data Privacy Framework und EU-Standardvertragsklauseln.
 
-Zum Schutz vor automatisierten Einsendungen setzen wir reCAPTCHA von Google ein. Details dazu stehen unten bei den eingesetzten Diensten.
+Zum Schutz vor automatisierten Einsendungen setzen wir reCAPTCHA von Google ein. reCAPTCHA lädt erst, wenn du zugestimmt hast, im Einwilligungsfenster oder über die Schaltfläche direkt am Formular. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Ohne reCAPTCHA lässt sich ein Formular nicht absenden. Du erreichst uns dann per E-Mail oder Telefon. Details zu reCAPTCHA stehen unten bei den eingesetzten Diensten.
 
 Wir löschen deine Angaben, sobald deine Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Für das EmpCo-Audit-Formular gelten zusätzlich die Angaben im nächsten Abschnitt.`,
     en: `You can use our forms to get in touch, book an initial consultation, apply for the AI workshop or request trial access to the Campaign Parameter Tool. We process the details you enter:
@@ -81,7 +82,7 @@ We use these details to handle your request and to reply to you. The legal basis
 
 Technically, the forms run through our hosting provider Netlify. Netlify receives your submission and sends it to us by email. Our mailboxes are hosted by Google Workspace (Google Ireland Ltd. / Google LLC). Both providers process the data on our behalf. The transfer to the USA is safeguarded by EU Standard Contractual Clauses for Netlify, and by the EU-US Data Privacy Framework and EU Standard Contractual Clauses for Google.
 
-To protect against automated submissions we use reCAPTCHA by Google. Details are listed below under the services we use.
+To protect against automated submissions we use reCAPTCHA by Google. reCAPTCHA only loads once you have agreed, in the consent window or with the button at the form. The legal basis is your consent under Art. 6 (1) (a) GDPR and Section 25 (1) TDDDG. A form cannot be sent without reCAPTCHA. In that case you can reach us by email or phone. Details on reCAPTCHA are listed below under the services we use.
 
 We delete your details once your request has been dealt with and no statutory retention periods apply. For the EmpCo audit form, the information in the next section applies in addition.`,
   },
@@ -90,12 +91,12 @@ We delete your details once your request has been dealt with and no statutory re
   'privacyPolicy.consent.body': {
     de: `Beim ersten Besuch fragen wir dich über ein Einwilligungsfenster von Usercentrics, welche Dienste wir einsetzen dürfen. Dienste der Kategorie „Statistik“ laden erst, wenn du zugestimmt hast. Das sind derzeit {services}. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.
 
-Dienste der Kategorie „Essenzielle & funktionale Technologien“ sind nötig, damit die Website funktioniert, und laden ohne Einwilligung. Welche Dienste das sind und welche Daten sie verarbeiten, steht im folgenden Abschnitt.
+Dienste der Kategorie „Essenzielle & funktionale Technologien“ sind nötig, damit die Website funktioniert, und laden ohne Einwilligung. Welche Dienste das sind und welche Daten sie verarbeiten, steht im folgenden Abschnitt. reCAPTCHA lädt in jedem Fall erst nach deiner Zustimmung, siehe „Formulare und Anfragen“.
 
 Deine Auswahl kannst du jederzeit ändern oder widerrufen. Der Widerruf gilt für die Zukunft. Auf den meisten Seiten gibt es dafür die Schaltfläche mit dem Fingerabdruck am unteren Bildschirmrand, auf dieser Seite die Schaltfläche unter diesem Absatz.`,
     en: `On your first visit, a consent window by Usercentrics asks which services we may use. Services in the category “Statistics” only load once you have agreed. At present these are {services}. The legal basis is your consent under Art. 6 (1) (a) GDPR and Section 25 (1) TDDDG.
 
-Services in the category “Essential & functional technologies” are needed for the website to work and load without consent. The following section lists these services and the data they process.
+Services in the category “Essential & functional technologies” are needed for the website to work and load without consent. The following section lists these services and the data they process. reCAPTCHA only loads after your consent in any case, see “Forms and inquiries”.
 
 You can change or withdraw your choice at any time. Withdrawal applies to the future. On most pages you do this with the fingerprint button at the bottom of the screen, on this page with the button below this paragraph.`,
   },
