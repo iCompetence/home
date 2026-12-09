@@ -203,7 +203,7 @@ export default async function RootLayout({
         />
         
         <Script
-          id="uc-gtm-consent-loader"
+          id="uc-gtm-loader"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
@@ -211,36 +211,33 @@ export default async function RootLayout({
                 var loaded = false;
                 var src = ${JSON.stringify(GTM_SRC)};
                 var serviceName = ${JSON.stringify(SERVICE_NAME)};
-
-                function loadGtm() {
-                  if (loaded || document.querySelector('script[src="' + src + '"]')) {
+        
+                async function checkConsent() {
+                  if (loaded) return;
+                  var api = window.__ucCmp || window.UC_UI;
+                  if (!api || typeof api.getServicesBaseInfo !== "function") return;
+        
+                  var services = await api.getServicesBaseInfo();
+                  var match = Array.isArray(services)
+                    ? services.find(function (s) { return s && s.name === serviceName; })
+                    : null;
+        
+                  if (match && match.consent && match.consent.status === true) {
                     loaded = true;
-                    return;
-                  }
-                  loaded = true;
-                  window.dataLayer = window.dataLayer || [];                  
-                  var s = document.createElement("script");
-                  s.src = src;
-                  s.async = true;
-                  document.head.appendChild(s);
-                }
-
-                function checkConsent() {
-                  var list = window.UC_UI && window.UC_UI.getServicesBaseInfo && window.UC_UI.getServicesBaseInfo();
-                  if (!Array.isArray(list)) return;
-                  var item = list.find(function (entry) { return entry && entry.name === serviceName; });
-                  if (item && item.consent && item.consent.status === true) {
-                    loadGtm();
+                    window.dataLayer = window.dataLayer || [];
+                    var script = document.createElement("script");
+                    script.src = src;
+                    script.async = true;
+                    document.head.appendChild(script);
                   }
                 }
-
-                checkConsent();
+        
+                window.addEventListener("UC_CONSENT", checkConsent);
                 window.addEventListener("UC_UI_INITIALIZED", checkConsent);
-                window.addEventListener("UC_UI_CMP_EVENT", checkConsent);
               })();
             `,
           }}
-        />                  
+        />                 
       </head>
 
       <body>
