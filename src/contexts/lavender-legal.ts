@@ -113,9 +113,11 @@ You can change or withdraw your choice at any time. Withdrawal applies to the fu
   // and legal form (privacy policy on addingwell.com, French company register),
   // Didomi (addingwell.com/about-didomi), Google Cloud (trust.addingwell.com).
   // That GA4 sends through this address stands in the published container
-  // (server_container_url); take the sentence out when GA4 leaves it. Not in
-  // the text because not confirmed yet: the server's region, the data
-  // processing agreement, and what the server passes on to Google.
+  // (server_container_url), and that the server passes it on to Google
+  // Analytics is Dennis' word (09.12.2026); take both sentences out when GA4
+  // leaves the container. Not in the text because not confirmed yet: the
+  // server's region, the data processing agreement, and whether the server
+  // passes data on to any other service.
   'privacyPolicy.tagManager.title': {
     de: `Tag Manager über eigene Adresse`,
     en: `Tag Manager through our own address`,
@@ -123,12 +125,12 @@ You can change or withdraw your choice at any time. Withdrawal applies to the fu
   'privacyPolicy.tagManager.body': {
     de: `Den Google Tag Manager laden wir über unsere eigene Adresse tpol.icompetence.de. Hinter dieser Adresse steht ein Server, den Addingwell für uns betreibt (Addingwell SAS, 165 Avenue de Bretagne, 59000 Lille, Frankreich). Addingwell gehört seit 2025 zu Didomi und nutzt dafür Rechenzentren von Google Cloud.
 
-Bei jedem Abruf gehen die Daten an diesen Server, die dein Browser dabei überträgt: IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie Angaben zu Browser und Betriebssystem. Hast du in Google Analytics 4 eingewilligt, schickt dein Browser auch dessen Messdaten an diese Adresse.
+Bei jedem Abruf gehen die Daten an diesen Server, die dein Browser dabei überträgt: IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie Angaben zu Browser und Betriebssystem. Hast du in Google Analytics 4 eingewilligt, schickt dein Browser auch dessen Messdaten an diese Adresse. Von dort gehen sie an Google Analytics.
 
 Was der Tag Manager und Google Analytics 4 verarbeiten und auf welcher Rechtsgrundlage, steht im folgenden Abschnitt.`,
     en: `We load Google Tag Manager through our own address tpol.icompetence.de. Behind this address is a server that Addingwell operates for us (Addingwell SAS, 165 Avenue de Bretagne, 59000 Lille, France). Addingwell has been part of Didomi since 2025 and uses Google Cloud data centers for this.
 
-With every request, this server receives the data your browser transmits: IP address, date and time, the address requested, and details of your browser and operating system. If you have consented to Google Analytics 4, your browser also sends its measurement data to this address.
+With every request, this server receives the data your browser transmits: IP address, date and time, the address requested, and details of your browser and operating system. If you have consented to Google Analytics 4, your browser also sends its measurement data to this address. From there it goes on to Google Analytics.
 
 What Tag Manager and Google Analytics 4 process, and on which legal basis, is described in the following section.`,
   },
