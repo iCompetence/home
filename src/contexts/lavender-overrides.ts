@@ -383,6 +383,13 @@ export const lavenderOverrides: Record<string, Partial<Record<Language, string>>
   'imprint.empco.intro': { de: 'Über das EmpCo-Audit-Formular auf dieser Website kannst du eine kostenlose, KI-gestützte Prüfung deiner Website auf Nachhaltigkeits-/Greenwashing-Aussagen anfordern. Für diese Verarbeitung gelten ergänzend zu den allgemeinen Hinweisen die folgenden Angaben.' },
   'imprint.empco.purpose.value': { de: 'Erstellung eines kostenlosen EmpCo-Audits deiner Website als unverbindliche Marketing-Leistung der iCompetence GmbH.' },
   'imprint.empco.legalBasis.value': { de: 'Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen auf deine Anfrage hin).' },
+  // How long Anthropic keeps the content (feedback on the privacy text, 09.12.2026). Standard API terms, no
+  // zero data retention (Dennis, 09.12.2026); periods from privacy.claude.com, "How long do you store my
+  // organization's data?" (01.07.2026).
+  'imprint.empco.retention.value': {
+    en: 'Until the request is completed, no longer than 12 months after initial contact. Deletion is possible at any time on request by email to info@icompetence.de. At Anthropic: according to Anthropic, the inputs and outputs of the AI analysis are deleted within 30 days. If Anthropic\'s automated safety check flags content as a violation of its usage policy, Anthropic may keep that content for up to 2 years and the result of the check for up to 7 years.',
+    de: 'Bis zum Abschluss der Anfrage, längstens 12 Monate nach Erstkontakt. Auf Wunsch jederzeit Löschung per Mail an info@icompetence.de. Bei Anthropic: Die Ein- und Ausgaben der KI-Analyse werden nach Angaben von Anthropic innerhalb von 30 Tagen gelöscht. Stuft Anthropics automatische Sicherheitsprüfung Inhalte als Verstoß gegen die Nutzungsrichtlinien ein, kann Anthropic diese Inhalte bis zu 2 Jahre und das Ergebnis der Prüfung bis zu 7 Jahre aufbewahren.',
+  },
   // No promise that nothing reaches Anthropic: an automatic replacement misses things (feedback on the privacy text, 09.12.2026).
   'imprint.empco.pseudonymization.value': {
     en: 'Before website content is transmitted to Anthropic, we automatically replace personal data in it (names, email addresses, phone numbers, IBANs) with placeholders. The detection is automated and does not catch every item. Individual data, such as names in running text, can therefore go undetected and reach Anthropic in plain text. Before the audit is delivered to you, the original content is reinserted.',
