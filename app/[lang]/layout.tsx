@@ -177,11 +177,16 @@ export default async function RootLayout({
           strategy="beforeInteractive"
         />
         <Script
+          id="gtm"
+          src="https://https://tpol.icompetence.de/s7udx5ahmrk6kiv.js?awl=WMTT46J"          
+          strategy="beforeInteractive"
+        />
+        <Script
           id="gtm-data-layer"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://tpol.icompetence.de/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WMTT46J');
+              window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());
             `,
           }}
         />
