@@ -134,7 +134,9 @@ export default async function RootLayout({
   
   const GTM_ID = 'GTM-WMTT46J';
   const USERCENTRICS_ID = 'gRxSmB1lD';
-
+  const GTM_SRC = 'https://tpol.icompetence.de/gtm.js?id=GTM-WMTT46J';
+  const SERVICE_NAME = 'Google Tag Manager';
+  
   // The company once per page, the same node the pages link their own
   // structured data to (@id, src/lib/structured-data.tsx).
   const jsonLd = { '@context': 'https://schema.org', ...organizationNode() };
@@ -198,6 +200,46 @@ export default async function RootLayout({
           src="https://web.cmp.usercentrics.eu/ui/loader.js"
           data-settings-id={USERCENTRICS_ID}
           strategy="afterInteractive"
+        />
+        
+        <Script
+          id="uc-gtm-consent-loader"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                var loaded = false;
+                var src = ${JSON.stringify(GTM_SRC)};
+                var serviceName = ${JSON.stringify(SERVICE_NAME)};
+
+                function loadGtm() {
+                  if (loaded || document.querySelector('script[src="' + src + '"]')) {
+                    loaded = true;
+                    return;
+                  }
+                  loaded = true;
+                  window.dataLayer = window.dataLayer || [];                  
+                  var s = document.createElement("script");
+                  s.src = src;
+                  s.async = true;
+                  document.head.appendChild(s);
+                }
+
+                function checkConsent() {
+                  var list = window.UC_UI && window.UC_UI.getServicesBaseInfo && window.UC_UI.getServicesBaseInfo();
+                  if (!Array.isArray(list)) return;
+                  var item = list.find(function (entry) { return entry && entry.name === serviceName; });
+                  if (item && item.consent && item.consent.status === true) {
+                    loadGtm();
+                  }
+                }
+
+                checkConsent();
+                window.addEventListener("UC_UI_INITIALIZED", checkConsent);
+                window.addEventListener("UC_UI_CMP_EVENT", checkConsent);
+              })();
+            `,
+          }}
         />
         
         <Script
