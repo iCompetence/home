@@ -3,8 +3,7 @@
 import { NightClosing } from './NightFooter';
 import { NightNav } from './NightNav';
 import { NightPage } from './NightPage';
-import { useEffect, useState } from 'react';
-import Script from 'next/script';
+import { RecaptchaField } from './RecaptchaField';
 import {
   ArrowDown,
   ArrowUpRight,
@@ -49,7 +48,6 @@ import { cn } from '@/components/ui/utils';
 import { previewRoute } from '@/lib/i18n-meta';
 import { faqPage, JsonLd } from '@/lib/structured-data';
 
-const RECAPTCHA_SITE_KEY = '6LdI1S8sAAAAANG9NRRpioS8kVfZgn3wE5tRRY61';
 const FEATURE_ICONS = [Eye, CopyCheck, Quote, Scale, Network, History] as const;
 // FAQ entries shown, by key number (empco.seo.faq.q<n>/a<n>). No. 14 ("Are carbon
 // offsets a scam?") is left out: the content team found the answer played the
@@ -121,11 +119,6 @@ export default function EmpCoAuditLavender() {
       {jsonLd.map((entry) => (
         <JsonLd key={String(entry['@type'])} data={entry} />
       ))}
-      <Script
-        src="https://www.google.com/recaptcha/api.js?render=explicit"
-        strategy="afterInteractive"
-      />
-
       <ProductHead
         breadcrumbLabel={t('lavender.common.breadcrumb')}
         breadcrumb={[
@@ -362,30 +355,13 @@ function Features() {
 
 function SampleForm() {
   const { t, language } = useLanguage();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  // The widget is rendered client-side only (see the note on the container).
-  useEffect(() => {
-    if (!mounted) return;
-    const timer = setTimeout(() => {
-      const g = (window as unknown as { grecaptcha?: { render?: (el: Element, o: object) => void } })
-        .grecaptcha;
-      const container = document.querySelector('[data-netlify-recaptcha="true"]');
-      if (g?.render && container && container.innerHTML === '') {
-        g.render(container, { sitekey: RECAPTCHA_SITE_KEY, theme: 'light' });
-      }
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [mounted]);
-
   const onValidSubmit = (form: HTMLFormElement, setFormError: (message: string) => void) =>
     submitNetlifyForm(form, {
       formId: 'empco-audit',
       language,
       thankYouHref: siteHref(language, 'thank-you'),
       recaptchaErrorMessage: t('form.recaptchaError'),
+      recaptchaMissingMessage: t('form.recaptcha.loadFirst'),
       submitErrorMessage: t('form.submitError'),
       onError: setFormError,
     });
@@ -441,10 +417,7 @@ function SampleForm() {
           {t('empco.form.consent')}
         </ConsentCheckbox>
 
-        {/* Rendered after mount only, so it is absent from the exported HTML:
-            Netlify's deploy-time processing would otherwise inject the widget
-            here and break hydration (React #418). */}
-        {mounted && <div data-netlify-recaptcha="true" />}
+        <RecaptchaField />
 
         <FormError />
         <Button type="submit" variant="primary" className="w-full">
