@@ -170,7 +170,6 @@ export default async function RootLayout({
             `,
           }}
         />
-        
         <Script
           id="gtm-consent-init"
           strategy="beforeInteractive"
@@ -178,6 +177,7 @@ export default async function RootLayout({
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
+        
               gtag('consent', 'default', {
                 'ad_storage': 'denied',
                 'ad_user_data': 'denied',
@@ -187,26 +187,24 @@ export default async function RootLayout({
               });
               gtag('set', 'ads_data_redaction', true);
               gtag('set', 'url_passthrough', false);
-              window.dataLayer.push({
-                'gtm.start': new Date().getTime(),
-                event: 'gtm.js'
-              });
+        
+              gtag('js', new Date());
             `,
           }}
         />
-
+        
         <Script
           id="usercentrics-cmp"
           src="https://web.cmp.usercentrics.eu/ui/loader.js"
           data-settings-id={USERCENTRICS_ID}
           strategy="afterInteractive"
-        /> 
+        />
         
         <Script
           id="gtm-addingwell"
-          src="https://tpol.icompetence.de/s7udx5ahmrk6kiv.js?awl=WMTT46J"
+          src="https://tpol.icompetence.de/gtm.js?id=GTM-WMTT46J"
           strategy="afterInteractive"
-        />  
+        />        
       </head>
 
       <body>
