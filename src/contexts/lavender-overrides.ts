@@ -385,10 +385,11 @@ export const lavenderOverrides: Record<string, Partial<Record<Language, string>>
   'imprint.empco.legalBasis.value': { de: 'Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen auf deine Anfrage hin).' },
   // How long Anthropic keeps the content (feedback on the privacy text, 09.12.2026). Standard API terms, no
   // zero data retention (Dennis, 09.12.2026); periods from privacy.claude.com, "How long do you store my
-  // organization's data?" (01.07.2026).
+  // organization's data?" (01.07.2026). 30 days and no training on the content: confirmed by Lionel, who
+  // runs the audit (09.12.2026).
   'imprint.empco.retention.value': {
-    en: 'Until the request is completed, no longer than 12 months after initial contact. Deletion is possible at any time on request by email to info@icompetence.de. At Anthropic: according to Anthropic, the inputs and outputs of the AI analysis are deleted within 30 days. If Anthropic\'s automated safety check flags content as a violation of its usage policy, Anthropic may keep that content for up to 2 years and the result of the check for up to 7 years.',
-    de: 'Bis zum Abschluss der Anfrage, längstens 12 Monate nach Erstkontakt. Auf Wunsch jederzeit Löschung per Mail an info@icompetence.de. Bei Anthropic: Die Ein- und Ausgaben der KI-Analyse werden nach Angaben von Anthropic innerhalb von 30 Tagen gelöscht. Stuft Anthropics automatische Sicherheitsprüfung Inhalte als Verstoß gegen die Nutzungsrichtlinien ein, kann Anthropic diese Inhalte bis zu 2 Jahre und das Ergebnis der Prüfung bis zu 7 Jahre aufbewahren.',
+    en: 'Until the request is completed, no longer than 12 months after initial contact. Deletion is possible at any time on request by email to info@icompetence.de. At Anthropic: according to Anthropic, the inputs and outputs of the AI analysis are deleted within 30 days. If Anthropic\'s automated safety check flags content as a violation of its usage policy, Anthropic may keep that content for up to 2 years and the result of the check for up to 7 years. Anthropic does not use the content to train its models.',
+    de: 'Bis zum Abschluss der Anfrage, längstens 12 Monate nach Erstkontakt. Auf Wunsch jederzeit Löschung per Mail an info@icompetence.de. Bei Anthropic: Die Ein- und Ausgaben der KI-Analyse werden nach Angaben von Anthropic innerhalb von 30 Tagen gelöscht. Stuft Anthropics automatische Sicherheitsprüfung Inhalte als Verstoß gegen die Nutzungsrichtlinien ein, kann Anthropic diese Inhalte bis zu 2 Jahre und das Ergebnis der Prüfung bis zu 7 Jahre aufbewahren. Zum Training seiner Modelle verwendet Anthropic die Inhalte nicht.',
   },
   // No promise that nothing reaches Anthropic: an automatic replacement misses things (feedback on the privacy text, 09.12.2026).
   'imprint.empco.pseudonymization.value': {
