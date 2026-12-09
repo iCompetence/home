@@ -37,6 +37,7 @@ type Details = {
   services?: Record<string, { essential?: boolean; consent?: { given?: boolean } }>;
 };
 type Cmp = {
+  isInitialized?: () => Promise<boolean> | boolean;
   getConsentDetails?: () => Promise<Details>;
   updateServicesConsents?: (consents: { id: string; consent: boolean }[]) => Promise<unknown>;
   saveConsents?: () => Promise<unknown>;
@@ -80,8 +81,26 @@ const subscribe = (notify: () => void) => {
   return () => listeners.delete(notify);
 };
 
+/** Usercentrics is in the page and has finished starting: only then are its methods called. */
+async function readyCmp(): Promise<Cmp | null> {
+  const cmp = (window as Win).__ucCmp;
+  if (!cmp?.isInitialized || !cmp.getConsentDetails) return null;
+  try {
+    // isInitialized() answers with a promise in this version of Usercentrics (V3), not with a boolean.
+    return (await within(cmp.isInitialized(), 1500)) ? cmp : null;
+  } catch {
+    return null;
+  }
+}
+
 let watching = false;
-/** Reads the consent once Usercentrics answers and follows its changes. Consent, once there, stays for the page. */
+/**
+ * Reads the consent from Usercentrics and follows its changes. Usercentrics
+ * loads after the page, so nothing is called on the off chance: it is read
+ * when Usercentrics says it is up (UC_UI_INITIALIZED), when it reports a
+ * consent (UC_CONSENT, UC_UI_CMP_EVENT), and at once if it is already up when
+ * this runs. Consent, once there, stays for the page.
+ */
 function watchConsent() {
   if (watching) return;
   watching = true;
@@ -91,27 +110,25 @@ function watchConsent() {
     // No session storage: the button asks again on the next page.
   }
   const read = async () => {
-    const cmp = (window as Win).__ucCmp;
-    if (!cmp?.getConsentDetails) return false;
+    const cmp = await readyCmp();
+    if (!cmp?.getConsentDetails) return;
     try {
       if (consentFrom(await within(cmp.getConsentDetails(), 1500))) setAllowed(true);
-      return true;
+      else if (allowed === null) setAllowed(false);
     } catch {
-      return false;
+      // No answer: the timer below decides.
     }
   };
-  // Usercentrics loads after the page: ask until it answers, for three seconds
-  // at most. Without an answer (blocked by the browser) the form asks itself.
-  let tries = 0;
-  const poll = async () => {
-    if (allowed) return;
-    const answered = await read();
-    if (allowed) return;
-    if (answered || ++tries >= 10) return setAllowed(false);
-    setTimeout(poll, 300);
-  };
-  void poll();
-  for (const event of ['UC_CONSENT', 'UC_UI_CMP_EVENT']) window.addEventListener(event, () => void read());
+  for (const event of ['UC_UI_INITIALIZED', 'UC_CONSENT', 'UC_UI_CMP_EVENT']) {
+    window.addEventListener(event, () => void read());
+  }
+  // The listeners are in place first, so an event between the two is not lost.
+  void read();
+  // Usercentrics never comes (blocked by the browser): the form asks itself.
+  // If it comes later after all and holds a consent, the widget still loads.
+  setTimeout(() => {
+    if (allowed === null) setAllowed(false);
+  }, 3000);
 }
 
 /** The click at the form: consent for reCAPTCHA. */
@@ -124,7 +141,7 @@ function grant() {
   setAllowed(true);
   // Store it in Usercentrics too, where reCAPTCHA is a service one can choose.
   void (async () => {
-    const cmp = (window as Win).__ucCmp;
+    const cmp = await readyCmp();
     if (!cmp?.getConsentDetails || !cmp.updateServicesConsents || !cmp.saveConsents) return;
     try {
       const details = await within(cmp.getConsentDetails(), 1500);
