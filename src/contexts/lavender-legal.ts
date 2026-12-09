@@ -46,10 +46,14 @@ If you have questions about data protection or want to exercise one of your righ
   'privacyPolicy.hosting.body': {
     de: `Diese Website liegt bei Netlify Inc. (USA). Wenn du eine Seite aufrufst, verarbeitet Netlify die Daten, die dein Browser dabei überträgt: IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite sowie Angaben zu Browser und Betriebssystem. Ohne diese Daten lässt sich die Seite nicht ausliefern und nicht gegen Angriffe schützen.
 
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt im sicheren und stabilen Betrieb der Website. Die Übermittlung in die USA ist über EU-Standardvertragsklauseln abgesichert.`,
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt im sicheren und stabilen Betrieb der Website. Die Übermittlung in die USA ist über EU-Standardvertragsklauseln abgesichert.
+
+Netlify hält die Zugriffsprotokolle 30 Tage lang abrufbar und bewahrt sie danach bis zu 13 Monate im Archiv auf. Protokolle zu Sicherheitsvorfällen und Missbrauch bleiben länger gespeichert: 365 Tage abrufbar und bis zu 6 Jahre im Archiv. Die Fristen stammen aus Netlifys Vertrag zur Auftragsverarbeitung (Stand 4. Dezember 2026).`,
     en: `This website is hosted by Netlify Inc. (USA). When you open a page, Netlify processes the data your browser transmits: IP address, date and time, the page requested, and details of your browser and operating system. The page cannot be delivered or protected against attacks without this data.
 
-The legal basis is Art. 6 (1) (f) GDPR. Our legitimate interest is the secure and stable operation of the website. The transfer to the USA is safeguarded by EU Standard Contractual Clauses.`,
+The legal basis is Art. 6 (1) (f) GDPR. Our legitimate interest is the secure and stable operation of the website. The transfer to the USA is safeguarded by EU Standard Contractual Clauses.
+
+Netlify keeps access logs online for 30 days and then in archival storage for up to 13 months. Logs on security incidents and abuse are kept longer: 365 days online and up to 6 years in archival storage. These periods are taken from Netlify's Data Processing Agreement (last updated December 4, 2026).`,
   },
 
   'privacyPolicy.forms.title': { de: `Formulare und Anfragen`, en: `Forms and inquiries` },
