@@ -194,6 +194,56 @@ export default async function RootLayout({
             `,
           }}
         />
+
+        <Script
+          id="block-gtm-external-calls"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                var isBlockedGtmUrl = function (url) {
+                  return typeof url === "string" && url.indexOf("googletagmanager.com") !== -1;
+                };
+        
+                var origAppend = Element.prototype.appendChild;
+                var origInsert = Element.prototype.insertBefore;
+        
+                Element.prototype.appendChild = function (node) {
+                  if (node && node.tagName === "SCRIPT" && isBlockedGtmUrl(node.src)) {
+                    return node;
+                  }
+                  return origAppend.call(this, node);
+                };
+        
+                Element.prototype.insertBefore = function (node, ref) {
+                  if (node && node.tagName === "SCRIPT" && isBlockedGtmUrl(node.src)) {
+                    return node;
+                  }
+                  return origInsert.call(this, node, ref);
+                };
+        
+                if (navigator.sendBeacon) {
+                  var origBeacon = navigator.sendBeacon.bind(navigator);
+                  navigator.sendBeacon = function (url, data) {
+                    if (isBlockedGtmUrl(String(url))) return true;
+                    return origBeacon(url, data);
+                  };
+                }
+        
+                if (window.fetch) {
+                  var origFetch = window.fetch.bind(window);
+                  window.fetch = function (input, init) {
+                    var url = typeof input === "string" ? input : (input && input.url) || "";
+                    if (isBlockedGtmUrl(String(url))) {
+                      return Promise.resolve(new Response(null, { status: 204 }));
+                    }
+                    return origFetch(input, init);
+                  };
+                }
+              })();
+            `,
+          }}
+        />
         
         <Script
           id="usercentrics-cmp"
