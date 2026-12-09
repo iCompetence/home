@@ -61,7 +61,7 @@ const content: ContentArticleContent = {
       "id": "schadensersatz-gewinnabschoepfung-strafbarkeit",
       "heading": "Schadensersatz, Gewinnabschöpfung und strafbare Werbung",
       "paragraphs": [
-        "Wer vorsätzlich oder fahrlässig eine nach § 3 oder § 7 UWG unzulässige geschäftliche Handlung vornimmt, ist nach § 9 Abs. 1 UWG den Mitbewerbern zum Ersatz des daraus entstehenden Schadens verpflichtet. [^5] Veranlasst eine solche Handlung nach § 3 UWG Verbraucher zu einer geschäftlichen Entscheidung, die sie andernfalls nicht getroffen hätten, besteht nach § 9 Abs. 2 UWG auch ihnen gegenüber eine Schadensersatzpflicht. [^5] Ausgenommen sind unlautere geschäftliche Handlungen nach §§ 3a, 4 und 6 UWG sowie nach Nummer 32 des Anhangs. [^5]",
+        "Wer vorsätzlich oder fahrlässig eine nach § 3 oder § 7 UWG unzulässige geschäftliche Handlung vornimmt, ist nach § 9 Abs. 1 UWG den Mitbewerbern zum Ersatz des daraus entstehenden Schadens verpflichtet. [^5] Veranlasst eine solche Handlung nach § 3 UWG Verbraucher zu einer geschäftlichen Entscheidung, die sie andernfalls nicht getroffen hätten, besteht nach § 9 Abs. 2 UWG auch ihnen gegenüber eine Schadensersatzpflicht. [^5] Ausgenommen sind unlautere geschäftliche Handlungen nach §§ 3a, 4 und 6 UWG sowie nach den Nummern 23e und 32 des Anhangs. [^5]",
         "Wer vorsätzlich oder grob fahrlässig eine nach § 3 oder § 7 UWG unzulässige geschäftliche Handlung vornimmt und dadurch zu Lasten einer Vielzahl von Abnehmern einen Gewinn erzielt, kann nach § 10 Abs. 1 UWG von Berechtigten nach § 8 Abs. 3 Nr. 2 bis 4 UWG ([Wer abmahnen darf](/empco-audit/abmahnung-greenwashing/#wer-abmahnen-darf)) auf Herausgabe dieses Gewinns an den Bundeshaushalt in Anspruch genommen werden. [^6]",
         "Eine Strafvorschrift enthält § 16 Abs. 1 UWG: Mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe wird bestraft, wer in der Absicht, den Anschein eines besonders günstigen Angebots hervorzurufen, in öffentlichen Bekanntmachungen oder in Mitteilungen für einen größeren Personenkreis durch unwahre Angaben irreführend wirbt. [^13] Die Strafbarkeit nach § 16 Abs. 1 UWG setzt damit beides voraus: unwahre Angaben und die Absicht, den Anschein eines besonders günstigen Angebots hervorzurufen. [^13]"
       ]
@@ -220,7 +220,7 @@ const content: ContentArticleContent = {
       "title": "Gesetz gegen den unlauteren Wettbewerb (UWG), § 9 Schadensersatz",
       "url": "https://www.gesetze-im-internet.de/uwg_2004/__9.html",
       "publisher": "Bundesministerium der Justiz und für Verbraucherschutz (gesetze-im-internet.de)",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-12-09"
     },
     {
       "title": "Gesetz gegen den unlauteren Wettbewerb (UWG), § 10 Gewinnabschöpfung",
@@ -274,8 +274,8 @@ const content: ContentArticleContent = {
       "retrieved": "2026-11-04"
     }
   ],
-  "published": "2026-11-05",
-  "updated": "2026-11-05"
+  "published": "2026-12-09",
+  "updated": "2026-12-09"
 }
 
 export async function generateMetadata({

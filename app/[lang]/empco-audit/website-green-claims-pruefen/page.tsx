@@ -291,7 +291,7 @@ const content: ContentArticleContent = {
       "title": "Gesetz gegen den unlauteren Wettbewerb (UWG), § 9 Schadensersatz",
       "url": "https://www.gesetze-im-internet.de/uwg_2004/__9.html",
       "publisher": "Bundesministerium der Justiz und für Verbraucherschutz (gesetze-im-internet.de)",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-12-09"
     },
     {
       "title": "EmpCo Audit & Check: Website auf Greenwashing prüfen",
