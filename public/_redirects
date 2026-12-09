@@ -16,6 +16,10 @@
 /kontakt                       /de/contact/                    301
 /kontakt/                      /de/contact/                    301
 /kontakt.html                  /de/contact/                    301
+# Old standalone form page (removed 09.12.2026: it loaded reCAPTCHA with a
+# key Netlify no longer checks, so its form could not be sent).
+/contact-form                  /de/contact/                    301
+/contact-form.html             /de/contact/                    301
 /impressum                     /de/imprint/                    301
 /impressum/                    /de/imprint/                    301
 /impressum.html                /de/imprint/                    301
