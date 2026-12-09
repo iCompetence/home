@@ -66,7 +66,9 @@ Netlify keeps access logs online for 30 days and then in archival storage for up
 
 Wir nutzen diese Angaben, um deine Anfrage zu bearbeiten und dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn deine Anfrage auf einen Vertrag zielt, sonst Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt darin, Anfragen zu beantworten.
 
-Die Formulare laufen technisch über unseren Hoster Netlify. Zum Schutz vor automatisierten Einsendungen setzen wir reCAPTCHA von Google ein. Details dazu stehen unten bei den eingesetzten Diensten.
+Die Formulare laufen technisch über unseren Hoster Netlify. Netlify nimmt deine Einsendung entgegen und schickt sie uns per E-Mail. Unsere Postfächer liegen bei Google Workspace (Google Ireland Ltd. / Google LLC). Beide Anbieter verarbeiten die Daten in unserem Auftrag. Die Übermittlung in die USA ist bei Netlify über EU-Standardvertragsklauseln abgesichert, bei Google über das EU-US Data Privacy Framework und EU-Standardvertragsklauseln.
+
+Zum Schutz vor automatisierten Einsendungen setzen wir reCAPTCHA von Google ein. Details dazu stehen unten bei den eingesetzten Diensten.
 
 Wir löschen deine Angaben, sobald deine Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Für das EmpCo-Audit-Formular gelten zusätzlich die Angaben im nächsten Abschnitt.`,
     en: `You can use our forms to get in touch, book an initial consultation, apply for the AI workshop or request trial access to the Campaign Parameter Tool. We process the details you enter:
@@ -77,7 +79,9 @@ Wir löschen deine Angaben, sobald deine Anfrage erledigt ist und keine gesetzli
 
 We use these details to handle your request and to reply to you. The legal basis is Art. 6 (1) (b) GDPR where your request aims at a contract, otherwise Art. 6 (1) (f) GDPR. Our legitimate interest is answering inquiries.
 
-Technically, the forms run through our hosting provider Netlify. To protect against automated submissions we use reCAPTCHA by Google. Details are listed below under the services we use.
+Technically, the forms run through our hosting provider Netlify. Netlify receives your submission and sends it to us by email. Our mailboxes are hosted by Google Workspace (Google Ireland Ltd. / Google LLC). Both providers process the data on our behalf. The transfer to the USA is safeguarded by EU Standard Contractual Clauses for Netlify, and by the EU-US Data Privacy Framework and EU Standard Contractual Clauses for Google.
+
+To protect against automated submissions we use reCAPTCHA by Google. Details are listed below under the services we use.
 
 We delete your details once your request has been dealt with and no statutory retention periods apply. For the EmpCo audit form, the information in the next section applies in addition.`,
   },
