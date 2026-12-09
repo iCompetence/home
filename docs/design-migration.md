@@ -40,15 +40,20 @@ danach noch aufzuräumen ist:
   Sauberer wäre die Einstellung „links“ im Usercentrics-Admin; dann kann die Komponente weg.
 - **reCAPTCHA erst nach Einwilligung (seit 09.12.2026):** reCAPTCHA lud auf jeder Formularseite
   von Google, bevor jemand zugestimmt hatte (Feedback zur Datenschutzerklärung, Punkt 1). Es
-  bleibt der Spam-Schutz der Formulare, lädt aber nur noch über `RecaptchaField.tsx`: mit
-  Einwilligung wie bisher, ohne sie zeigt das Formular einen Hinweis mit Button, dessen Klick
-  die Einwilligung ist. Wann Usercentrics als Einwilligung zählt, steht dort bei `consentFrom`.
-  Ein neues Formular setzt `<RecaptchaField />` über `<FormError />` und prüft vor dem Senden
-  `recaptchaAnswer(form)` (`submitNetlifyForm` tut das selbst). Kein Formular lädt das Skript
-  mehr direkt. In Usercentrics müssen „reCAPTCHA“ und „gstatic.com“ aus der essenziellen
-  Kategorie in eine mit Einwilligung (Stefan); bis dahin zählt aus dem Einwilligungsfenster
-  nur „Alles akzeptieren“. Die alten Blogseiten unter `public/blog/` haben statt ihres
-  Formulars einen Link auf die Kontaktseite, `contact-form.html` gibt es nicht mehr.
+  bleibt der Spam-Schutz der Formulare, lädt aber nur noch über `RecaptchaField.tsx`. Der
+  Ablauf stammt von Stefan: Hält Usercentrics für den Dienst „reCAPTCHA“ eine Einwilligung,
+  lädt das Kästchen wie bisher. Sonst zeigt das Formular einen Hinweis mit Button; der Klick
+  lädt das Kästchen und erteilt dem Dienst die Einwilligung in Usercentrics. Es zählt nur die
+  Einwilligung des Dienstes selbst, nicht „Alles akzeptieren“ (`choiceFrom`), und ein
+  Widerruf in Usercentrics nimmt das Kästchen wieder weg. Usercentrics wird erst gelesen,
+  wenn es sich meldet (`readyCmp`, Events `UC_UI_INITIALIZED`, `UC_CONSENT`,
+  `UC_UI_CMP_EVENT`). Ein neues Formular setzt `<RecaptchaField />` über `<FormError />` und
+  prüft vor dem Senden `recaptchaAnswer(form)` (`submitNetlifyForm` tut das selbst). Kein
+  Formular lädt das Skript mehr direkt. In Usercentrics müssen „reCAPTCHA“ und „gstatic.com“
+  aus der essenziellen Kategorie in eine mit Einwilligung (Stefan). Bis dahin hat niemand
+  dort eine Wahl, also fragt jedes Formular über den Button, und der Klick gilt, bis die
+  Seite neu lädt. Die alten Blogseiten unter `public/blog/` haben statt ihres Formulars
+  einen Link auf die Kontaktseite, `contact-form.html` gibt es nicht mehr.
 
 Aufräumen nach dem Livegang (eigener PR, bewusst nicht im Umzug, damit der Rückweg ein Revert
 bleibt):

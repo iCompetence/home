@@ -10,16 +10,19 @@ import { Button, siteHref } from '@/design-system';
  * It used to load from Google as soon as a page with a form opened, before
  * the visitor had answered the consent window and also when they declined
  * (feedback on the privacy policy, 09.12.2026, point 1). reCAPTCHA stays as
- * the forms' spam protection; what changed is when it loads:
+ * the forms' spam protection; what changed is when it loads (the flow Stefan
+ * set, 09.12.2026):
  *
- * - Consent is there: the widget loads as before.
- * - No consent: the form shows a note with a button in the widget's place.
- *   The click is the consent. It loads the widget and is stored, in
- *   Usercentrics where reCAPTCHA can be chosen there, and for this browser
- *   session in any case.
+ * - Usercentrics holds a consent for the service reCAPTCHA: the widget loads
+ *   as before.
+ * - It holds none: the form shows a note with a button in the widget's place.
+ *   The click loads the widget and gives the service its consent in
+ *   Usercentrics, through Usercentrics' browser API.
  *
- * When consent counts as given, see `consentFrom`. The widget's answer
- * travels inside the form (`g-recaptcha-response`); `recaptchaAnswer` in
+ * Only the consent of the service itself counts, not "accept all"; see
+ * `choiceFrom`. Usercentrics is the one place where the consent is kept, so a
+ * withdrawal there takes the widget away again. The widget's answer travels
+ * inside the form (`g-recaptcha-response`); `recaptchaAnswer` in
  * src/lib/tracking.ts reads it before a form is sent.
  */
 
@@ -27,13 +30,11 @@ const SITE_KEY = '6LdI1S8sAAAAANG9NRRpioS8kVfZgn3wE5tRRY61';
 const SCRIPT_SRC = 'https://www.google.com/recaptcha/api.js?render=explicit&onload=__icRecaptchaReady';
 /** reCAPTCHA and gstatic.com (which it loads from) in Usercentrics, settings gRxSmB1lD. */
 const SERVICE_IDS = ['Hko_qNsui-Q', 'rJJjcVouoZ7'];
-const SESSION_KEY = 'ic_recaptcha_consent';
 const EMAIL = 'info@icompetence.de';
 const PHONE = '+49 40 22636380';
 const PHONE_HREF = 'tel:+494022636380';
 
 type Details = {
-  consent?: { status?: string; type?: string };
   services?: Record<string, { essential?: boolean; consent?: { given?: boolean } }>;
 };
 type Cmp = {
@@ -53,23 +54,28 @@ const within = <T,>(value: Promise<T> | T, ms: number) =>
   ]);
 
 /**
- * Whether Usercentrics holds a consent for reCAPTCHA.
- * - In a category the visitor can choose: their choice.
- * - In the essential category (as on 09.12.2026) there is no choice, and
- *   Usercentrics reports "given" for everyone. That is no consent. It counts
- *   only once the visitor has accepted all services in the consent window.
- * - Not listed at all: no consent; the button at the form remains.
+ * What Usercentrics holds for the service reCAPTCHA: the visitor's choice
+ * (true or false), or null where they have none.
+ * - They have none while the service is filed as essential (as on
+ *   09.12.2026). Usercentrics then reports "given" for everyone, which is no
+ *   consent, and takes none through its API either.
+ * - They have none when the service is not listed.
+ * Without a choice the button at the form asks, and its click holds until the
+ * page is loaded anew.
  */
-function consentFrom(details: Details): boolean {
+function choiceFrom(details: Details): boolean | null {
   const service = details.services?.[SERVICE_IDS[0]];
-  if (!service?.consent?.given) return false;
-  if (!service.essential) return true;
-  return details.consent?.type === 'EXPLICIT' && details.consent?.status === 'ALL_ACCEPTED';
+  if (!service || service.essential) return null;
+  return service.consent?.given === true;
 }
 
 /* One state for all forms of a page (a page's own form and the consultation
    window can be open together): null = not known yet. */
 let allowed: boolean | null = null;
+/* What it is made of: the choice last read from Usercentrics, and whether the
+   button at a form was clicked since the page loaded. */
+let choice: boolean | null = null;
+let clicked = false;
 const listeners = new Set<() => void>();
 const setAllowed = (next: boolean) => {
   if (allowed === next) return;
@@ -99,22 +105,20 @@ let watching = false;
  * loads after the page, so nothing is called on the off chance: it is read
  * when Usercentrics says it is up (UC_UI_INITIALIZED), when it reports a
  * consent (UC_CONSENT, UC_UI_CMP_EVENT), and at once if it is already up when
- * this runs. Consent, once there, stays for the page.
+ * this runs.
  */
 function watchConsent() {
   if (watching) return;
   watching = true;
-  try {
-    if (window.sessionStorage.getItem(SESSION_KEY) === '1') setAllowed(true);
-  } catch {
-    // No session storage: the button asks again on the next page.
-  }
   const read = async () => {
     const cmp = await readyCmp();
     if (!cmp?.getConsentDetails) return;
     try {
-      if (consentFrom(await within(cmp.getConsentDetails(), 1500))) setAllowed(true);
-      else if (allowed === null) setAllowed(false);
+      const next = choiceFrom(await within(cmp.getConsentDetails(), 1500));
+      // Withdrawn in Usercentrics: an earlier click at a form no longer holds either.
+      if (choice === true && next === false) clicked = false;
+      choice = next;
+      setAllowed(next === true || clicked);
     } catch {
       // No answer: the timer below decides.
     }
@@ -124,33 +128,29 @@ function watchConsent() {
   }
   // The listeners are in place first, so an event between the two is not lost.
   void read();
-  // Usercentrics never comes (blocked by the browser): the form asks itself.
+  // Usercentrics never comes (blocked by the browser): the button at the form asks.
   // If it comes later after all and holds a consent, the widget still loads.
   setTimeout(() => {
     if (allowed === null) setAllowed(false);
   }, 3000);
 }
 
-/** The click at the form: consent for reCAPTCHA. */
+/** The click at the form: loads the widget and gives reCAPTCHA its consent in Usercentrics. */
 function grant() {
-  try {
-    window.sessionStorage.setItem(SESSION_KEY, '1');
-  } catch {
-    // See watchConsent.
-  }
+  clicked = true;
   setAllowed(true);
-  // Store it in Usercentrics too, where reCAPTCHA is a service one can choose.
   void (async () => {
     const cmp = await readyCmp();
     if (!cmp?.getConsentDetails || !cmp.updateServicesConsents || !cmp.saveConsents) return;
     try {
       const details = await within(cmp.getConsentDetails(), 1500);
+      // Only a service the visitor can choose takes a consent (see choiceFrom).
       const ids = SERVICE_IDS.filter((id) => details.services?.[id] && !details.services[id].essential);
       if (ids.length === 0) return;
       await within(cmp.updateServicesConsents(ids.map((id) => ({ id, consent: true }))), 1500);
       await within(cmp.saveConsents(), 1500);
     } catch {
-      // The consent holds for this session either way.
+      // Usercentrics did not take it: the click holds until the page is loaded anew.
     }
   })();
 }
@@ -221,10 +221,15 @@ export function RecaptchaField() {
     </>
   );
 
-  if (state && !blocked) return <div ref={box} data-ds="RecaptchaField" data-netlify-recaptcha="true" />;
+  // The keys keep the two apart: a withdrawn consent must take the widget's
+  // own markup out of the page, not reuse its element for the note.
+  if (state && !blocked) {
+    return <div key="widget" ref={box} data-ds="RecaptchaField" data-netlify-recaptcha="true" />;
+  }
 
   return (
     <div
+      key="note"
       data-ds="RecaptchaField"
       className="flex flex-col items-start gap-4 rounded-card-sm border border-lav-navy/50 bg-lav-white p-4"
     >
