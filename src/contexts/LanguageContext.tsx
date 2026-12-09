@@ -992,6 +992,10 @@ export const translations: Translations = {
   },
 
   // Sources & last update (visible freshness / trust signal)
+  'empco.guides.title': {
+    en: 'Guides on the EmpCo Directive',
+    de: 'Ratgeber zur EmpCo-Richtlinie'
+  },
   'empco.sources.title': {
     en: 'Sources & last update',
     de: 'Quellen & Stand'
@@ -2906,6 +2910,18 @@ export const translations: Translations = {
   'lavender.products.moreTitle': { en: 'Products & tools', de: 'Produkte & Tools' },
   'lavender.common.breadcrumb': { en: 'Breadcrumb', de: 'Brotkrumen-Navigation' },
   'lavender.common.onThisPage': { en: 'On this page', de: 'Auf dieser Seite' },
+  // Guide pages ("Ratgeber", ContentArticleLavender) from the Content-Tool.
+  'article.sources.title': { en: 'Sources', de: 'Quellen' },
+  'article.sources.retrieved': { en: 'retrieved on', de: 'abgerufen am' },
+  'article.sources.ref': { en: 'Source', de: 'Quelle' },
+  'article.disclaimer': {
+    en: 'The content on this page is for information purposes and does not replace legal advice.',
+    de: 'Die Inhalte dieser Seite dienen der Information und ersetzen keine Rechtsberatung.',
+  },
+  'article.aiNotice': {
+    en: 'This text was created and revised with the support of AI.',
+    de: 'Dieser Text wurde mit Unterstützung von KI erstellt und überarbeitet.',
+  },
   'lavender.common.showImage': { en: 'Show image', de: 'Bild anzeigen' },
   // Lightbox trigger (ZoomImage), content team 11/2026 G-2.
   'lavender.common.zoomImage': { en: 'Enlarge image', de: 'Bild vergrößern' },

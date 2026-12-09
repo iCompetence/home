@@ -70,19 +70,6 @@
 /en/lavender                   /de/                            301
 /en/lavender/*                 /de/:splat                      301
 
-# --- EmpCo cluster pages (wave 1) taken offline 2026-07-15: redirect to pillar.
-# Non-forced rules: they stop applying automatically if the pages return. ---
-/de/empco-audit/abmahnung-greenwashing/          /de/empco-audit/    301
-/en/empco-audit/abmahnung-greenwashing/          /de/empco-audit/    302
-/de/empco-audit/greenwashing-strafe/          /de/empco-audit/    301
-/en/empco-audit/greenwashing-strafe/          /de/empco-audit/    302
-/de/empco-audit/green-claims-formulieren/          /de/empco-audit/    301
-/en/empco-audit/green-claims-formulieren/          /de/empco-audit/    302
-/de/empco-audit/website-green-claims-pruefen/          /de/empco-audit/    301
-/en/empco-audit/website-green-claims-pruefen/          /de/empco-audit/    302
-/de/empco-audit/klimaneutral-werben-verboten/          /de/empco-audit/    301
-/en/empco-audit/klimaneutral-werben-verboten/          /de/empco-audit/    302
-
 # --- English is switched off (26.11.2026, SITE_LANGS in src/lib/i18n-meta.ts):
 # no /en/ pages are exported, so these rules apply to every /en/ address
 # except the three Media Monitoring legal pages, which exist as files and are
