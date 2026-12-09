@@ -178,7 +178,7 @@ export default async function RootLayout({
         />
         <Script
           id="gtm"
-          src="https://https://tpol.icompetence.de/s7udx5ahmrk6kiv.js?awl=WMTT46J"          
+          src="https://tpol.icompetence.de/s7udx5ahmrk6kiv.js?awl=WMTT46J"          
           strategy="beforeInteractive"
         />
         <Script
