@@ -240,13 +240,7 @@ export default async function RootLayout({
               })();
             `,
           }}
-        />
-        
-        <Script
-          id="gtm-addingwell"
-          src="https://tpol.icompetence.de/gtm.js?id=GTM-WMTT46J"
-          strategy="afterInteractive"
-        />        
+        />                  
       </head>
 
       <body>
