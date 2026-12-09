@@ -130,7 +130,7 @@ const labelled = (keys: readonly string[], t: (k: string) => string) =>
  * Privacy policy in the new design. New as a page: live, this text sat at the
  * end of the imprint. Since 26.11.2026 a full policy (lavender-legal.ts):
  * controller, the general notes of the old text, hosting, forms, the EmpCo
- * audit, consent, the tag manager's own address, the services read live from
+ * audit, consent, the server-side tag management, the services read live from
  * Usercentrics (ConsentServices) and the visitor's rights. German in "du", except the services' texts.
  */
 export function PrivacyPolicyLavender() {

@@ -107,32 +107,58 @@ You can change or withdraw your choice at any time. Withdrawal applies to the fu
     en: `The settings cannot be opened right now, for example because your browser blocks Usercentrics.`,
   },
 
-  // The tag manager comes through our own address (point 7 of the feedback of
-  // 09.12.2026). Behind it: a server-side container at Addingwell, which
-  // replaced Stape on 09.12.2026 (Stefan). Read at the source that day: seat
-  // and legal form (privacy policy on addingwell.com, French company register),
-  // Didomi (addingwell.com/about-didomi), Google Cloud (trust.addingwell.com).
-  // That GA4 sends through this address stands in the published container
-  // (server_container_url), and that the server passes it on to Google
-  // Analytics is Dennis' word (09.12.2026); take both sentences out when GA4
-  // leaves the container. Not in the text because not confirmed yet: the
-  // server's region, the data processing agreement, and whether the server
-  // passes data on to any other service.
+  // Server-side tag management (point 7 of the feedback of 09.12.2026): the
+  // tag manager comes through our own address, from a server-side container
+  // at Addingwell, which replaced Stape on 09.12.2026. The text is Stefan's
+  // (09.12.2026), put into "du" and the wording of the other sections; the
+  // facts in it are his: processor agreement, server in Germany, Google Cloud
+  // EMEA as sub-processor, legal basis. Read at the source the same day: seat
+  // and legal form of Addingwell, Didomi, Google Cloud (addingwell.com,
+  // trust.addingwell.com, French company register).
+  // The text states that nothing is stored and no tag fires before consent.
+  // On 09.12.2026 the live site did otherwise: the container's Conversion
+  // Linker set the cookie _gcl_au and called google.com and doubleclick.net
+  // before any consent. Publish this section only once that is fixed in the
+  // container.
   'privacyPolicy.tagManager.title': {
-    de: `Tag Manager über eigene Adresse`,
-    en: `Tag Manager through our own address`,
+    de: `Serverseitiges Tag-Management`,
+    en: `Server-side tag management`,
   },
   'privacyPolicy.tagManager.body': {
-    de: `Den Google Tag Manager laden wir über unsere eigene Adresse tpol.icompetence.de. Hinter dieser Adresse steht ein Server, den Addingwell für uns betreibt (Addingwell SAS, 165 Avenue de Bretagne, 59000 Lille, Frankreich). Addingwell gehört seit 2025 zu Didomi und nutzt dafür Rechenzentren von Google Cloud.
+    de: `Wir setzen ein serverseitiges Tag-Management ein. Es läuft auf europäischen Servern unseres Auftragsverarbeiters Addingwell SAS (165 Avenue de Bretagne, 59000 Lille, Frankreich), einem Unternehmen der Didomi-Gruppe. Die Datenschutzhinweise von Addingwell stehen unter [addingwell.com/privacy-policy](https://www.addingwell.com/privacy-policy).
 
-Bei jedem Abruf gehen die Daten an diesen Server, die dein Browser dabei überträgt: IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie Angaben zu Browser und Betriebssystem. Hast du in Google Analytics 4 eingewilligt, schickt dein Browser auch dessen Messdaten an diese Adresse. Von dort gehen sie an Google Analytics.
+**Funktionsweise und Zweck:** Wenn du unsere Website aufrufst, lädt dein Browser den Tag-Container (Google Tag Manager) über unsere eigene Adresse tpol.icompetence.de von einem Server, den Addingwell in der Europäischen Union betreibt. Das Tag-Management setzt beim Laden keine Cookies, greift nicht auf Informationen in deinem Gerät zu, die technisch nicht nötig sind, und wertet dein Verhalten nicht aus. Es liest die Auswahl, die du im Einwilligungsfenster getroffen hast, und gibt Analyse- und Marketing-Dienste danach frei oder hält sie zurück.
 
-Was der Tag Manager und Google Analytics 4 verarbeiten und auf welcher Rechtsgrundlage, steht im folgenden Abschnitt.`,
-    en: `We load Google Tag Manager through our own address tpol.icompetence.de. Behind this address is a server that Addingwell operates for us (Addingwell SAS, 165 Avenue de Bretagne, 59000 Lille, France). Addingwell has been part of Didomi since 2025 and uses Google Cloud data centers for this.
+Erst wenn du im Einwilligungsfenster zugestimmt hast, lösen die zugehörigen Tags aus. Die Nutzungsdaten gehen dann gefiltert über unseren Server bei Addingwell an den jeweiligen Anbieter, zum Beispiel an Google Analytics.
 
-With every request, this server receives the data your browser transmits: IP address, date and time, the address requested, and details of your browser and operating system. If you have consented to Google Analytics 4, your browser also sends its measurement data to this address. From there it goes on to Google Analytics.
+**Daten beim Laden des Containers:** Um die Container-Datei auszuliefern, verarbeiten die Server von Addingwell kurzzeitig Verbindungsdaten: IP-Adresse, Zeitpunkt, die angeforderte Datei und technische Angaben deines Browsers wie den User-Agent. Ohne deine Einwilligung gehen diese Verbindungsdaten nicht an Dritte wie Google.
 
-What Tag Manager and Google Analytics 4 process, and on which legal basis, is described in the following section.`,
+**Rechtsgrundlage:** Die Auslieferung des Tag-Containers über unseren europäischen Auftragsverarbeiter stützen wir auf Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in einer sicheren, schnellen und datenschutzgerechten Website: Der Container setzt deine Entscheidung aus dem Einwilligungsfenster um und schirmt deine Verbindungsdaten gegenüber Servern Dritter ab. Soweit dabei auf dein Gerät zugegriffen wird, ist das technisch erforderlich, um die von dir gewünschten Dienste und Datenschutzeinstellungen bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG).
+
+Alles, was darüber hinaus auf deinem Gerät gespeichert oder von dort ausgelesen wird, geschieht nur mit deiner vorherigen Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Dasselbe gilt für jedes Analyse- und Marketing-Tag.
+
+**Auftragsverarbeitung und Infrastruktur:** Mit Addingwell haben wir einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO geschlossen. Addingwell verarbeitet die Verbindungsdaten nur nach unseren Weisungen.
+
+Die Server stellt Addingwell über die Google Cloud Platform bereit. Unterauftragsverarbeiter ist die Google Cloud EMEA Limited (70 Sir John Rogerson’s Quay, Dublin 2, Irland). Ihre Muttergesellschaft ist die Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA). Als Serverstandort ist vertraglich ein Rechenzentrum in Deutschland festgelegt.
+
+Bei Wartung und Support lässt sich ein Zugriff der Google LLC aus den USA nicht ganz ausschließen. Für diesen Fall besteht ein angemessenes Datenschutzniveau nach Art. 45 DSGVO, weil Google LLC unter dem EU-US Data Privacy Framework zertifiziert ist. Zusätzlich haben die beteiligten Dienstleister die Standardvertragsklauseln der Europäischen Kommission vereinbart (Art. 46 Abs. 2 lit. c DSGVO).`,
+    en: `We use server-side tag management. It runs on European servers of our processor Addingwell SAS (165 Avenue de Bretagne, 59000 Lille, France), a company of the Didomi group. Addingwell's privacy information is available at [addingwell.com/privacy-policy](https://www.addingwell.com/privacy-policy).
+
+**How it works and what it is for:** When you open our website, your browser loads the tag container (Google Tag Manager) through our own address tpol.icompetence.de from a server that Addingwell operates in the European Union. The tag management does not set cookies when it loads, does not access information on your device that is not technically necessary, and does not analyze your behavior. It reads the choice you made in the consent window and releases or holds back analytics and marketing services accordingly.
+
+Only once you have agreed in the consent window do the corresponding tags fire. The usage data then goes, filtered, through our server at Addingwell to the respective provider, for example Google Analytics.
+
+**Data when the container loads:** To deliver the container file, Addingwell's servers briefly process connection data: IP address, time, the file requested, and technical details of your browser such as the user agent. Without your consent, this connection data is not passed on to third parties such as Google.
+
+**Legal basis:** We base the delivery of the tag container through our European processor on Art. 6 (1) (f) GDPR. Our legitimate interest is a secure, fast and privacy-compliant website: the container puts your decision from the consent window into effect and shields your connection data from third-party servers. Where this involves access to your device, it is technically necessary to provide the services and privacy settings you asked for (Section 25 (2) No. 2 TDDDG).
+
+Anything beyond that which is stored on or read from your device happens only with your prior consent under Section 25 (1) TDDDG and Art. 6 (1) (a) GDPR. The same applies to every analytics and marketing tag.
+
+**Processing on our behalf and infrastructure:** We have concluded a data processing agreement with Addingwell under Art. 28 GDPR. Addingwell processes the connection data only on our instructions.
+
+Addingwell provides the servers through Google Cloud Platform. The sub-processor is Google Cloud EMEA Limited (70 Sir John Rogerson’s Quay, Dublin 2, Ireland). Its parent company is Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA). A data center in Germany is contractually set as the server location.
+
+During maintenance and support, access by Google LLC from the USA cannot be ruled out entirely. For this case an adequate level of data protection exists under Art. 45 GDPR, because Google LLC is certified under the EU-US Data Privacy Framework. In addition, the service providers involved have agreed the European Commission's Standard Contractual Clauses (Art. 46 (2) (c) GDPR).`,
   },
 
   'privacyPolicy.services.title': { de: `Eingesetzte Dienste`, en: `Services we use` },
