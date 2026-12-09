@@ -22,7 +22,7 @@ export const PAGE_UPDATED = {
   'piwik-pro': '2026-11-26',
   contact: '2026-10-02',
   imprint: '2026-11-26',
-  'privacy-policy': '2026-11-26',
+  'privacy-policy': '2026-12-09',
   'whats-new': '2026-10-02',
 } as const satisfies Record<string, string>;
 
