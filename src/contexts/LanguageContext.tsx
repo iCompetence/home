@@ -992,6 +992,10 @@ export const translations: Translations = {
   },
 
   // Sources & last update (visible freshness / trust signal)
+  'empco.guides.title': {
+    en: 'Guides on the EmpCo Directive',
+    de: 'Ratgeber zur EmpCo-Richtlinie'
+  },
   'empco.sources.title': {
     en: 'Sources & last update',
     de: 'Quellen & Stand'

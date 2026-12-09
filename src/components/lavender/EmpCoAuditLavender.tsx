@@ -231,6 +231,7 @@ export default function EmpCoAuditLavender() {
       <SampleForm />
       <Directive />
       <Faq />
+      <Guides />
       <Sources />
       <MoreProducts products={['iknow', 'analyticsAgent']} />
     </NightPage>
@@ -586,6 +587,40 @@ function Faq() {
   }));
   return (
     <FaqSection className={ANCHOR_SCROLL_MARGIN} title={t('empco.seo.faq.title')} items={items} />
+  );
+}
+
+/* ---------------- Guides ---------------- */
+
+/**
+ * The guide pages of the Content-Tool (projects/empco-audit, app/[lang]/empco-audit/<slug>/):
+ * the pillar links to every guide, each guide links back (hub and spoke). Labels as in the
+ * guides' own "Weiterlesen" lists. Same list as there (SplitBlock, plain links).
+ */
+const GUIDES = [
+  { route: '/empco-audit/website-green-claims-pruefen/', label: 'EmpCo-Checkliste: Umweltaussagen auf der Website prüfen' },
+  { route: '/empco-audit/green-claims-formulieren/', label: 'Green Claims formulieren: Anforderungen und Beispiele' },
+  { route: '/empco-audit/klimaneutral-werben-verboten/', label: 'Klimaneutral werben verboten? Was nach EmpCo und UWG gilt' },
+  { route: '/empco-audit/abmahnung-greenwashing/', label: 'Greenwashing-Abmahnung: Ablauf und Kosten' },
+  { route: '/empco-audit/greenwashing-strafe/', label: 'Greenwashing: Bußgelder und Verfahren' },
+] as const;
+
+function Guides() {
+  const { t, language } = useLanguage();
+  return (
+    <Section id="ratgeber" dsName="Guides" className={ANCHOR_SCROLL_MARGIN}>
+      <SplitBlock title={t('empco.guides.title')}>
+        <ul className="lav-body m-0 flex list-disc flex-col gap-3 pl-5 font-normal text-lav-navy/80 marker:text-lav-navy/50">
+          {GUIDES.map((g) => (
+            <li key={g.route}>
+              <a href={siteHref(language, g.route)} className="text-inherit underline! underline-offset-2">
+                {g.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </SplitBlock>
+    </Section>
   );
 }
 
