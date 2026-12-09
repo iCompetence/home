@@ -169,27 +169,44 @@ export default async function RootLayout({
               }
             `,
           }}
-        />        
+        />
+        
+        <Script
+          id="gtm-consent-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('consent', 'default', {
+                'ad_storage': 'denied',
+                'ad_user_data': 'denied',
+                'ad_personalization': 'denied',
+                'analytics_storage': 'denied',
+                'wait_for_update': 2000
+              });
+              gtag('set', 'ads_data_redaction', true);
+              gtag('set', 'url_passthrough', false);
+              window.dataLayer.push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+              });
+            `,
+          }}
+        />
+
         <Script
           id="usercentrics-cmp"
           src="https://web.cmp.usercentrics.eu/ui/loader.js"
           data-settings-id={USERCENTRICS_ID}
-          strategy="beforeInteractive"
-        />
+          strategy="afterInteractive"
+        /> 
+        
         <Script
-          id="gtm"
-          src="https://tpol.icompetence.de/s7udx5ahmrk6kiv.js?awl=WMTT46J"          
-          strategy="beforeInteractive"
-        />
-        <Script
-          id="gtm-data-layer"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());
-            `,
-          }}
-        />
+          id="gtm-addingwell"
+          src="https://tpol.icompetence.de/s7udx5ahmrk6kiv.js?awl=WMTT46J"
+          strategy="afterInteractive"
+        />  
       </head>
 
       <body>
