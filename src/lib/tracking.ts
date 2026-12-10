@@ -68,6 +68,11 @@ interface NetlifyFormSubmitOptions {
   thankYouHref?: string;
   /** Shown if the reCAPTCHA has not been solved. */
   recaptchaErrorMessage: string;
+  /**
+   * Shown if the reCAPTCHA is not in the form at all: it loads only after
+   * consent (RecaptchaField). Default: recaptchaErrorMessage.
+   */
+  recaptchaMissingMessage?: string;
   /** Shown if the network request fails. */
   submitErrorMessage: string;
   /**
@@ -124,6 +129,16 @@ export function trackThankYouView(formId: string, formLanguage?: string): void {
 }
 
 /**
+ * The reCAPTCHA's answer in this form: null = no widget in the form (not
+ * loaded, see RecaptchaField), '' = not solved yet. Read from the form's own
+ * field, so two forms on one page stay apart.
+ */
+export function recaptchaAnswer(form: HTMLFormElement): string | null {
+  const answer = new FormData(form).get('g-recaptcha-response');
+  return typeof answer === 'string' ? answer : null;
+}
+
+/**
  * Submit a JavaScript-rendered Netlify form via AJAX.
  *
  * Posts the url-encoded body (form-name + all fields + g-recaptcha-response,
@@ -142,22 +157,16 @@ export function submitNetlifyForm(
     language,
     thankYouHref,
     recaptchaErrorMessage,
+    recaptchaMissingMessage = recaptchaErrorMessage,
     submitErrorMessage,
     onError = (message) => alert(message),
   }: NetlifyFormSubmitOptions,
 ): void {
-  let recaptchaSolved = true;
-  try {
-    const grecaptcha = (window as unknown as { grecaptcha?: { getResponse?: () => string } }).grecaptcha;
-    if (grecaptcha && typeof grecaptcha.getResponse === 'function') {
-      recaptchaSolved = grecaptcha.getResponse().length > 0;
-    }
-  } catch {
-    // grecaptcha not ready — let Netlify validate server-side.
-    recaptchaSolved = true;
-  }
-  if (!recaptchaSolved) {
-    onError(recaptchaErrorMessage);
+  // Netlify rejects a submission without a solved reCAPTCHA: say so here
+  // instead of sending it.
+  const answer = recaptchaAnswer(form);
+  if (!answer) {
+    onError(answer === null ? recaptchaMissingMessage : recaptchaErrorMessage);
     return;
   }
 

@@ -3,8 +3,7 @@
 import { NightFooter } from './NightFooter';
 import { NightNav } from './NightNav';
 import { NightPage } from './NightPage';
-import { useEffect, useState } from 'react';
-import Script from 'next/script';
+import { RecaptchaField } from './RecaptchaField';
 import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { submitNetlifyForm, trackCtaClick } from '@/lib/tracking';
@@ -21,7 +20,6 @@ import {
   siteHref,
 } from '@/design-system';
 
-const RECAPTCHA_SITE_KEY = '6LdI1S8sAAAAANG9NRRpioS8kVfZgn3wE5tRRY61';
 const EMAIL = 'info@icompetence.de';
 const PHONE = '+49 40 22636380';
 
@@ -40,10 +38,6 @@ export default function ContactLavender() {
       nav={<NightNav logoHref={home} bar="always" contactAnchor="#form" />}
       footer={<NightFooter />}
     >
-      <Script
-        src="https://www.google.com/recaptcha/api.js?render=explicit"
-        strategy="afterInteractive"
-      />
       <Hero title={t('contact.hero.title')} />
       <ContactForm />
     </NightPage>
@@ -52,30 +46,13 @@ export default function ContactLavender() {
 
 function ContactForm() {
   const { t, language } = useLanguage();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  // The widget is rendered client-side only (see the note on the container).
-  useEffect(() => {
-    if (!mounted) return;
-    const timer = setTimeout(() => {
-      const g = (window as unknown as { grecaptcha?: { render?: (el: Element, o: object) => void } })
-        .grecaptcha;
-      const container = document.querySelector('[data-netlify-recaptcha="true"]');
-      if (g?.render && container && container.innerHTML === '') {
-        g.render(container, { sitekey: RECAPTCHA_SITE_KEY, theme: 'light' });
-      }
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [mounted]);
-
   const onValidSubmit = (form: HTMLFormElement, setFormError: (message: string) => void) =>
     submitNetlifyForm(form, {
       formId: 'contact',
       language,
       thankYouHref: siteHref(language, 'thank-you'),
       recaptchaErrorMessage: t('form.recaptchaError'),
+      recaptchaMissingMessage: t('form.recaptcha.loadFirst'),
       submitErrorMessage: t('form.submitError'),
       onError: setFormError,
     });
@@ -139,10 +116,7 @@ function ContactForm() {
           label={t('contact.form.message')}
         />
 
-        {/* Rendered after mount only, so it is absent from the exported HTML:
-            Netlify's deploy-time processing would otherwise inject the widget
-            here and break hydration (React #418). */}
-        {mounted && <div data-netlify-recaptcha="true" />}
+        <RecaptchaField />
 
         <FormError />
         <Button type="submit" variant="primary" className="w-full">

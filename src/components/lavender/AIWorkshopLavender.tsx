@@ -3,9 +3,8 @@
 import { NightClosing } from './NightFooter';
 import { NightNav } from './NightNav';
 import { NightPage } from './NightPage';
+import { RecaptchaField } from './RecaptchaField';
 import { TopicSection } from './TopicSection';
-import { useEffect, useState } from 'react';
-import Script from 'next/script';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ConsultButton } from './ConsultModal';
@@ -24,8 +23,6 @@ import {
   siteHref,
   smoothAnchor,
 } from '@/design-system';
-
-const RECAPTCHA_SITE_KEY = '6LdI1S8sAAAAANG9NRRpioS8kVfZgn3wE5tRRY61';
 
 /** Names, roles (job titles stay English) and photos as on the live page. */
 const EXPERTS = [
@@ -74,11 +71,6 @@ export default function AIWorkshopLavender() {
         />
       }
     >
-      <Script
-        src="https://www.google.com/recaptcha/api.js?render=explicit"
-        strategy="afterInteractive"
-      />
-
       <ProductHead
         breadcrumbLabel={t('lavender.common.breadcrumb')}
         breadcrumb={[
@@ -157,30 +149,13 @@ function Experts() {
 
 function ApplicationForm() {
   const { t, language } = useLanguage();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  // The widget is rendered client-side only (see the note on the container).
-  useEffect(() => {
-    if (!mounted) return;
-    const timer = setTimeout(() => {
-      const g = (window as unknown as { grecaptcha?: { render?: (el: Element, o: object) => void } })
-        .grecaptcha;
-      const container = document.querySelector('[data-netlify-recaptcha="true"]');
-      if (g?.render && container && container.innerHTML === '') {
-        g.render(container, { sitekey: RECAPTCHA_SITE_KEY, theme: 'light' });
-      }
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [mounted]);
-
   const onValidSubmit = (form: HTMLFormElement, setFormError: (message: string) => void) =>
     submitNetlifyForm(form, {
       formId: 'ai-workshop',
       language,
       thankYouHref: siteHref(language, 'thank-you'),
       recaptchaErrorMessage: t('form.recaptchaError'),
+      recaptchaMissingMessage: t('form.recaptcha.loadFirst'),
       submitErrorMessage: t('form.submitError'),
       onError: setFormError,
     });
@@ -226,10 +201,7 @@ function ApplicationForm() {
         />
         <input type="hidden" name="date" value={DATE_CUSTOM_VALUE} />
 
-        {/* Rendered after mount only, so it is absent from the exported HTML:
-            Netlify's deploy-time processing would otherwise inject the widget
-            here and break hydration (React #418). */}
-        {mounted && <div data-netlify-recaptcha="true" />}
+        <RecaptchaField />
 
         <FormError />
         <Button type="submit" variant="primary" className="w-full">

@@ -741,6 +741,39 @@ export const translations: Translations = {
     en: 'Something went wrong while sending your request. Please try again.',
     de: 'Beim Senden ist etwas schiefgelaufen. Bitte versuche es erneut.'
   },
+  // RecaptchaField: the note in the form while reCAPTCHA is not loaded (it loads only after consent).
+  'form.recaptcha.notice': {
+    en: 'Before you send, we use reCAPTCHA by Google to check that no program is filling in the form. This sends data to Google, for example your IP address.',
+    de: 'Bevor du absendest, prüfen wir mit reCAPTCHA von Google, dass kein Programm das Formular ausfüllt. Dabei gehen Daten an Google, zum Beispiel deine IP-Adresse.'
+  },
+  'form.recaptcha.more': {
+    en: 'More in the privacy policy',
+    de: 'Mehr dazu in der Datenschutzerklärung'
+  },
+  'form.recaptcha.load': {
+    en: 'Load reCAPTCHA',
+    de: 'reCAPTCHA laden'
+  },
+  'form.recaptcha.alternative.before': {
+    en: 'Without reCAPTCHA you can reach us by email at ',
+    de: 'Ohne reCAPTCHA erreichst du uns per E-Mail an '
+  },
+  'form.recaptcha.alternative.between': {
+    en: ' or by phone at ',
+    de: ' oder telefonisch unter '
+  },
+  'form.recaptcha.alternative.after': {
+    en: '.',
+    de: '.'
+  },
+  'form.recaptcha.blocked': {
+    en: 'reCAPTCHA cannot be loaded right now, for example because your browser blocks it.',
+    de: 'reCAPTCHA lässt sich gerade nicht laden, zum Beispiel weil dein Browser es blockiert.'
+  },
+  'form.recaptcha.loadFirst': {
+    en: 'Please load reCAPTCHA first and complete it.',
+    de: 'Bitte lade zuerst reCAPTCHA und bestätige es.'
+  },
   // Field errors of the redesigned forms (FormField State=error), approved
   // 01.10.2026; also in Figma (Content-Guidelines → Formulare).
   'form.error.required': { en: 'Please fill in this field.', de: 'Bitte fülle dieses Feld aus.' },

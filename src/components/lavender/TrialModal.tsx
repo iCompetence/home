@@ -4,10 +4,9 @@ import { useEffect, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Check, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { trackFormSuccess } from '@/lib/tracking';
+import { recaptchaAnswer, trackFormSuccess } from '@/lib/tracking';
 import { Button, FormError, FormField, TextAreaField, ValidatedForm } from '@/design-system';
-
-const RECAPTCHA_SITE_KEY = '6LdI1S8sAAAAANG9NRRpioS8kVfZgn3wE5tRRY61';
+import { RecaptchaField } from './RecaptchaField';
 
 export type TrialMode = 'trial' | 'demo';
 
@@ -35,27 +34,13 @@ export function TrialModal({
     if (open) setState('form');
   }, [open]);
 
-  // reCAPTCHA widget, rendered once the form is in the DOM (as on the live modal).
-  useEffect(() => {
-    if (!open || state !== 'form') return;
-    const timer = setTimeout(() => {
-      const g = (
-        window as unknown as {
-          grecaptcha?: { render?: (el: Element, o: object) => void };
-        }
-      ).grecaptcha;
-      const container = document.querySelector('[data-trial-recaptcha="true"]');
-      if (g?.render && container && container.childElementCount === 0) {
-        g.render(container, { sitekey: RECAPTCHA_SITE_KEY, theme: 'light' });
-      }
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [open, state]);
-
   const onValidSubmit = async (
     form: HTMLFormElement,
     setFormError: (message: string | null) => void,
   ) => {
+    // Netlify rejects a submission without a solved reCAPTCHA.
+    const answer = recaptchaAnswer(form);
+    if (!answer) return setFormError(t(answer === null ? 'form.recaptcha.loadFirst' : 'form.recaptchaError'));
     setState('submitting');
     const params = new URLSearchParams();
     new FormData(form).forEach((value, key) => {
@@ -158,7 +143,7 @@ export function TrialModal({
                     rows={3}
                     label={`${t('ct.trial.modal.message')} (${t('ct.trial.modal.optional')})`}
                   />
-                  <div data-trial-recaptcha="true" data-netlify-recaptcha="true" />
+                  <RecaptchaField />
                   <FormError />
                   <Button type="submit" variant="primary" className="w-full" disabled={state === 'submitting'}>
                     {state === 'submitting' ? t('ct.trial.modal.submitting') : submit}

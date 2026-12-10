@@ -130,8 +130,8 @@ const labelled = (keys: readonly string[], t: (k: string) => string) =>
  * Privacy policy in the new design. New as a page: live, this text sat at the
  * end of the imprint. Since 26.11.2026 a full policy (lavender-legal.ts):
  * controller, the general notes of the old text, hosting, forms, the EmpCo
- * audit, consent, the services read live from Usercentrics (ConsentServices)
- * and the visitor's rights. German in "du", except the services' texts.
+ * audit, consent, the server-side tag management, the services read live from
+ * Usercentrics (ConsentServices) and the visitor's rights. German in "du", except the services' texts.
  */
 export function PrivacyPolicyLavender() {
   const { t, language } = useLanguage();
@@ -140,15 +140,17 @@ export function PrivacyPolicyLavender() {
       <RichBody text={t(`privacyPolicy.${key}.body`)} />
     </SplitBlock>
   );
-  // The services that load only after consent, by name, from the snapshot of
-  // Usercentrics taken at build time (the same data as the list below).
-  const names = consentServices(language)
-    .filter((service) => service.needsConsent)
-    .map((service) => service.name);
-  const needConsent =
-    names.length > 1
+  // The services by name, from the snapshot of Usercentrics taken at build
+  // time (the same data as the list below): those that load only after
+  // consent, and those filed as essential, which load without.
+  const listed = (needsConsent: boolean) => {
+    const names = consentServices(language)
+      .filter((service) => service.needsConsent === needsConsent)
+      .map((service) => service.name);
+    return names.length > 1
       ? `${names.slice(0, -1).join(', ')} ${language === 'de' ? 'und' : 'and'} ${names[names.length - 1]}`
       : (names[0] ?? '');
+  };
   return (
     <LegalPage title={t('privacyPolicy.title')}>
       {section('controller')}
@@ -175,9 +177,15 @@ export function PrivacyPolicyLavender() {
       </SplitBlock>
 
       <SplitBlock title={t('privacyPolicy.consent.title')}>
-        <RichBody text={t('privacyPolicy.consent.body').replace('{services}', needConsent)} />
+        <RichBody
+          text={t('privacyPolicy.consent.body')
+            .replace('{services}', listed(true))
+            .replace('{essential}', listed(false))}
+        />
         <ConsentSettingsButton />
       </SplitBlock>
+
+      {section('tagManager')}
 
       <SplitBlock title={t('privacyPolicy.services.title')} contentClassName="gap-0">
         <ConsentServices />
