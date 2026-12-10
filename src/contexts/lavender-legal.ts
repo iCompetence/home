@@ -13,6 +13,12 @@
  * when hosting, forms or consent change, or when Usercentrics gets another
  * category than "Statistik" for services that need consent.
  *
+ * What reCAPTCHA loads besides its own script is named in the forms section,
+ * measured on 10.12.2026 in its frame (www.google.com/recaptcha/api2/anchor):
+ * script and styles from www.gstatic.com/recaptcha/, the font Roboto from
+ * fonts.gstatic.com. Usercentrics had "gstatic.com" and "Google Fonts" as
+ * entries of their own until then; the site uses neither apart from reCAPTCHA.
+ *
  * Same lookup as lavender-seo.ts (variant "lavender"), RichText format
  * (src/design-system/RichText.tsx).
  */
@@ -69,7 +75,7 @@ Wir nutzen diese Angaben, um deine Anfrage zu bearbeiten und dir zu antworten. R
 
 Die Formulare laufen technisch über unseren Hoster Netlify. Netlify nimmt deine Einsendung entgegen und schickt sie uns per E-Mail. Unsere Postfächer liegen bei Google Workspace (Google Ireland Ltd. / Google LLC). Beide Anbieter verarbeiten die Daten in unserem Auftrag. Die Übermittlung in die USA ist bei Netlify über EU-Standardvertragsklauseln abgesichert, bei Google über das EU-US Data Privacy Framework und EU-Standardvertragsklauseln.
 
-Zum Schutz vor automatisierten Einsendungen setzen wir reCAPTCHA von Google ein. reCAPTCHA lädt erst, wenn du zugestimmt hast, im Einwilligungsfenster oder über die Schaltfläche direkt am Formular. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Ohne reCAPTCHA lässt sich ein Formular nicht absenden. Du erreichst uns dann per E-Mail oder Telefon. Details zu reCAPTCHA stehen unten bei den eingesetzten Diensten.
+Zum Schutz vor automatisierten Einsendungen setzen wir reCAPTCHA von Google ein. reCAPTCHA lädt erst, wenn du zugestimmt hast, im Einwilligungsfenster oder über die Schaltfläche direkt am Formular. reCAPTCHA holt dann selbst weitere Dateien von Google: Programm- und Stildateien von gstatic.com und die Schrift Roboto von Google Fonts (fonts.gstatic.com). Beides gehört zu reCAPTCHA und lädt ebenfalls erst nach deiner Zustimmung. Sonst bindet die Website weder gstatic.com noch Google Fonts ein. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Ohne reCAPTCHA lässt sich ein Formular nicht absenden. Du erreichst uns dann per E-Mail oder Telefon. Details zu reCAPTCHA stehen unten bei den eingesetzten Diensten.
 
 Wir löschen deine Angaben, sobald deine Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Für das EmpCo-Audit-Formular gelten zusätzlich die Angaben im nächsten Abschnitt.`,
     en: `You can use our forms to get in touch, book an initial consultation, apply for the AI workshop or request trial access to the Campaign Parameter Tool. We process the details you enter:
@@ -82,7 +88,7 @@ We use these details to handle your request and to reply to you. The legal basis
 
 Technically, the forms run through our hosting provider Netlify. Netlify receives your submission and sends it to us by email. Our mailboxes are hosted by Google Workspace (Google Ireland Ltd. / Google LLC). Both providers process the data on our behalf. The transfer to the USA is safeguarded by EU Standard Contractual Clauses for Netlify, and by the EU-US Data Privacy Framework and EU Standard Contractual Clauses for Google.
 
-To protect against automated submissions we use reCAPTCHA by Google. reCAPTCHA only loads once you have agreed, in the consent window or with the button at the form. The legal basis is your consent under Art. 6 (1) (a) GDPR and Section 25 (1) TDDDG. A form cannot be sent without reCAPTCHA. In that case you can reach us by email or phone. Details on reCAPTCHA are listed below under the services we use.
+To protect against automated submissions we use reCAPTCHA by Google. reCAPTCHA only loads once you have agreed, in the consent window or with the button at the form. reCAPTCHA then loads further files from Google itself: program and style files from gstatic.com and the Roboto font from Google Fonts (fonts.gstatic.com). Both are part of reCAPTCHA and likewise only load after your consent. Apart from that, the website uses neither gstatic.com nor Google Fonts. The legal basis is your consent under Art. 6 (1) (a) GDPR and Section 25 (1) TDDDG. A form cannot be sent without reCAPTCHA. In that case you can reach us by email or phone. Details on reCAPTCHA are listed below under the services we use.
 
 We delete your details once your request has been dealt with and no statutory retention periods apply. For the EmpCo audit form, the information in the next section applies in addition.`,
   },
