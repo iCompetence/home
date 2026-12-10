@@ -115,11 +115,16 @@ You can change or withdraw your choice at any time. Withdrawal applies to the fu
   // EMEA as sub-processor, legal basis. Read at the source the same day: seat
   // and legal form of Addingwell, Didomi, Google Cloud (addingwell.com,
   // trust.addingwell.com, French company register).
-  // The text states that nothing is stored and no tag fires before consent.
-  // On 09.12.2026 the live site did otherwise: the container's Conversion
-  // Linker set the cookie _gcl_au and called google.com and doubleclick.net
-  // before any consent. Publish this section only once that is fixed in the
-  // container.
+  // Since the evening of 09.12.2026 the container loads only after consent:
+  // app/[lang]/layout.tsx waits for the consent of the Usercentrics service
+  // "Google Tag Manager", which moved into the consent category, and the
+  // Conversion Linker that had set a cookie before consent left the container
+  // (version 40). Two passages of Stefan's text described the earlier setup
+  // (container at every page view, on legitimate interest) and follow the
+  // site now: how the container loads, and the legal basis (consent). Checked
+  // on the live site on 10.12.2026: without consent no request to
+  // tpol.icompetence.de or Google, no cookie. Not covered: the old pages
+  // under public/blog/ still load the container directly.
   'privacyPolicy.tagManager.title': {
     de: `Serverseitiges Tag-Management`,
     en: `Server-side tag management`,
@@ -127,15 +132,13 @@ You can change or withdraw your choice at any time. Withdrawal applies to the fu
   'privacyPolicy.tagManager.body': {
     de: `Wir setzen ein serverseitiges Tag-Management ein. Es läuft auf europäischen Servern unseres Auftragsverarbeiters Addingwell SAS (165 Avenue de Bretagne, 59000 Lille, Frankreich), einem Unternehmen der Didomi-Gruppe. Die Datenschutzhinweise von Addingwell stehen unter [addingwell.com/privacy-policy](https://www.addingwell.com/privacy-policy).
 
-**Funktionsweise und Zweck:** Wenn du unsere Website aufrufst, lädt dein Browser den Tag-Container (Google Tag Manager) über unsere eigene Adresse tpol.icompetence.de von einem Server, den Addingwell in der Europäischen Union betreibt. Das Tag-Management setzt beim Laden keine Cookies, greift nicht auf Informationen in deinem Gerät zu, die technisch nicht nötig sind, und wertet dein Verhalten nicht aus. Es liest die Auswahl, die du im Einwilligungsfenster getroffen hast, und gibt Analyse- und Marketing-Dienste danach frei oder hält sie zurück.
+**Funktionsweise und Zweck:** Der Tag-Container (Google Tag Manager) lädt erst, wenn du ihm im Einwilligungsfenster zugestimmt hast. Dein Browser holt ihn dann über unsere eigene Adresse tpol.icompetence.de von einem Server, den Addingwell in der Europäischen Union betreibt. Ohne deine Einwilligung wird der Container nicht geladen. Das Tag-Management selbst setzt keine Cookies und wertet dein Verhalten nicht aus. Es liest die Auswahl, die du im Einwilligungsfenster getroffen hast, und gibt Analyse- und Marketing-Dienste danach frei oder hält sie zurück.
 
-Erst wenn du im Einwilligungsfenster zugestimmt hast, lösen die zugehörigen Tags aus. Die Nutzungsdaten gehen dann gefiltert über unseren Server bei Addingwell an den jeweiligen Anbieter, zum Beispiel an Google Analytics.
+Die Tags eines Dienstes lösen nur aus, wenn du auch diesem Dienst zugestimmt hast. Die Nutzungsdaten gehen dann gefiltert über unseren Server bei Addingwell an den jeweiligen Anbieter, zum Beispiel an Google Analytics.
 
 **Daten beim Laden des Containers:** Um die Container-Datei auszuliefern, verarbeiten die Server von Addingwell kurzzeitig Verbindungsdaten: IP-Adresse, Zeitpunkt, die angeforderte Datei und technische Angaben deines Browsers wie den User-Agent. Ohne deine Einwilligung gehen diese Verbindungsdaten nicht an Dritte wie Google.
 
-**Rechtsgrundlage:** Die Auslieferung des Tag-Containers über unseren europäischen Auftragsverarbeiter stützen wir auf Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in einer sicheren, schnellen und datenschutzgerechten Website: Der Container setzt deine Entscheidung aus dem Einwilligungsfenster um und schirmt deine Verbindungsdaten gegenüber Servern Dritter ab. Soweit dabei auf dein Gerät zugegriffen wird, ist das technisch erforderlich, um die von dir gewünschten Dienste und Datenschutzeinstellungen bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG).
-
-Alles, was darüber hinaus auf deinem Gerät gespeichert oder von dort ausgelesen wird, geschieht nur mit deiner vorherigen Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Dasselbe gilt für jedes Analyse- und Marketing-Tag.
+**Rechtsgrundlage:** Der Tag-Container lädt nur mit deiner vorherigen Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Dasselbe gilt für jedes Analyse- und Marketing-Tag und für alles, was dabei auf deinem Gerät gespeichert oder von dort ausgelesen wird. Deine Einwilligung kannst du jederzeit widerrufen, siehe „Einwilligung und Cookies“.
 
 **Auftragsverarbeitung und Infrastruktur:** Mit Addingwell haben wir einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO geschlossen. Addingwell verarbeitet die Verbindungsdaten nur nach unseren Weisungen.
 
@@ -144,15 +147,13 @@ Die Server stellt Addingwell über die Google Cloud Platform bereit. Unterauftra
 Bei Wartung und Support lässt sich ein Zugriff der Google LLC aus den USA nicht ganz ausschließen. Für diesen Fall besteht ein angemessenes Datenschutzniveau nach Art. 45 DSGVO, weil Google LLC unter dem EU-US Data Privacy Framework zertifiziert ist. Zusätzlich haben die beteiligten Dienstleister die Standardvertragsklauseln der Europäischen Kommission vereinbart (Art. 46 Abs. 2 lit. c DSGVO).`,
     en: `We use server-side tag management. It runs on European servers of our processor Addingwell SAS (165 Avenue de Bretagne, 59000 Lille, France), a company of the Didomi group. Addingwell's privacy information is available at [addingwell.com/privacy-policy](https://www.addingwell.com/privacy-policy).
 
-**How it works and what it is for:** When you open our website, your browser loads the tag container (Google Tag Manager) through our own address tpol.icompetence.de from a server that Addingwell operates in the European Union. The tag management does not set cookies when it loads, does not access information on your device that is not technically necessary, and does not analyze your behavior. It reads the choice you made in the consent window and releases or holds back analytics and marketing services accordingly.
+**How it works and what it is for:** The tag container (Google Tag Manager) only loads once you have agreed to it in the consent window. Your browser then fetches it through our own address tpol.icompetence.de from a server that Addingwell operates in the European Union. Without your consent the container is not loaded. The tag management itself does not set cookies and does not analyze your behavior. It reads the choice you made in the consent window and releases or holds back analytics and marketing services accordingly.
 
-Only once you have agreed in the consent window do the corresponding tags fire. The usage data then goes, filtered, through our server at Addingwell to the respective provider, for example Google Analytics.
+The tags of a service only fire if you have agreed to that service as well. The usage data then goes, filtered, through our server at Addingwell to the respective provider, for example Google Analytics.
 
 **Data when the container loads:** To deliver the container file, Addingwell's servers briefly process connection data: IP address, time, the file requested, and technical details of your browser such as the user agent. Without your consent, this connection data is not passed on to third parties such as Google.
 
-**Legal basis:** We base the delivery of the tag container through our European processor on Art. 6 (1) (f) GDPR. Our legitimate interest is a secure, fast and privacy-compliant website: the container puts your decision from the consent window into effect and shields your connection data from third-party servers. Where this involves access to your device, it is technically necessary to provide the services and privacy settings you asked for (Section 25 (2) No. 2 TDDDG).
-
-Anything beyond that which is stored on or read from your device happens only with your prior consent under Section 25 (1) TDDDG and Art. 6 (1) (a) GDPR. The same applies to every analytics and marketing tag.
+**Legal basis:** The tag container only loads with your prior consent under Section 25 (1) TDDDG and Art. 6 (1) (a) GDPR. The same applies to every analytics and marketing tag and to anything that is stored on or read from your device in the process. You can withdraw your consent at any time, see “Consent and cookies”.
 
 **Processing on our behalf and infrastructure:** We have concluded a data processing agreement with Addingwell under Art. 28 GDPR. Addingwell processes the connection data only on our instructions.
 
