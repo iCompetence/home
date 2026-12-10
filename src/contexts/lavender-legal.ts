@@ -132,8 +132,9 @@ You can change or withdraw your choice at any time. Withdrawal applies to the fu
   // (container at every page view, on legitimate interest) and follow the
   // site now: how the container loads, and the legal basis (consent). Checked
   // on the live site on 10.12.2026: without consent no request to
-  // tpol.icompetence.de or Google, no cookie. Not covered: the old pages
-  // under public/blog/ still load the container directly.
+  // tpol.icompetence.de or Google, no cookie. The old pages under
+  // public/blog/ loaded the container directly until 10.12.2026; they carry
+  // no tag manager any more (Stefan: they exist for search engines only).
   'privacyPolicy.tagManager.title': {
     de: `Serverseitiges Tag-Management`,
     en: `Server-side tag management`,
