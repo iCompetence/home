@@ -1,6 +1,6 @@
 {
   "settingsId": "gRxSmB1lD",
-  "version": "141.54.280",
+  "version": "141.58.282",
   "languages": {
     "de": [
       {
@@ -114,7 +114,7 @@
       {
         "id": "S1_9Vsuj-Q",
         "name": "Google Ads",
-        "category": "Statistik",
+        "category": "Marketing",
         "needsConsent": true,
         "sections": [
           {
