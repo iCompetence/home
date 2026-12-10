@@ -290,13 +290,7 @@ export default async function RootLayout({
         />                 
       </head>
 
-      <body>
-        <noscript>
-          <iframe
-            src={`https://tpol.icompetence.de/ns.html?id=${GTM_ID}`}
-            height="0" width="0" style={{ display: 'none', visibility: 'hidden' }}
-          ></iframe>
-        </noscript>
+      <body>        
         <script dangerouslySetInnerHTML={{ __html: RELOAD_TO_TOP }} />
         {/* One provider for every page; variant "lavender" applies the
             redesign's wording (src/contexts/lavender-overrides.ts and the
