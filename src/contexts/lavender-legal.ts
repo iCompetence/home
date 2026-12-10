@@ -8,10 +8,12 @@
  * consent through Usercentrics. The services
  * themselves are not listed here: the page reads them live from Usercentrics
  * (ConsentServices.tsx, settings gRxSmB1lD), with the snapshot of the last
- * build where Usercentrics cannot load. {services} in the consent section is
- * filled from that snapshot: the services that need consent. Change the text
- * when hosting, forms or consent change, or when Usercentrics gets another
- * category than "Statistik" for services that need consent.
+ * build where Usercentrics cannot load. {services} and {essential} in the
+ * consent section are filled from that snapshot: the services that need
+ * consent and those filed as essential. The text names no category, so the
+ * services can be regrouped in Usercentrics without a change here (10.12.2026:
+ * "Statistik", "Funktional" with reCAPTCHA, "Essenziell"). Change the text
+ * when hosting, forms or consent change.
  *
  * What reCAPTCHA loads besides its own script is named in the forms section,
  * measured on 10.12.2026 in its frame (www.google.com/recaptcha/api2/anchor):
@@ -95,14 +97,14 @@ We delete your details once your request has been dealt with and no statutory re
 
   'privacyPolicy.consent.title': { de: `Einwilligung und Cookies`, en: `Consent and cookies` },
   'privacyPolicy.consent.body': {
-    de: `Beim ersten Besuch fragen wir dich über ein Einwilligungsfenster von Usercentrics, welche Dienste wir einsetzen dürfen. Dienste der Kategorie „Statistik“ laden erst, wenn du zugestimmt hast. Das sind derzeit {services}. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.
+    de: `Beim ersten Besuch fragen wir dich über ein Einwilligungsfenster von Usercentrics, welche Dienste wir einsetzen dürfen. Diese Dienste laden erst, wenn du zugestimmt hast: {services}. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.
 
-Dienste der Kategorie „Essenzielle & funktionale Technologien“ sind nötig, damit die Website funktioniert, und laden ohne Einwilligung. Welche Dienste das sind und welche Daten sie verarbeiten, steht im folgenden Abschnitt. reCAPTCHA lädt in jedem Fall erst nach deiner Zustimmung, siehe „Formulare und Anfragen“.
+Ohne Einwilligung lädt nur, was nötig ist, damit die Website funktioniert. Das Einwilligungsfenster nennt als essenziell derzeit {essential}. Welche Daten die einzelnen Dienste verarbeiten, steht unter „Eingesetzte Dienste“.
 
 Deine Auswahl kannst du jederzeit ändern oder widerrufen. Der Widerruf gilt für die Zukunft. Auf den meisten Seiten gibt es dafür die Schaltfläche mit dem Fingerabdruck am unteren Bildschirmrand, auf dieser Seite die Schaltfläche unter diesem Absatz.`,
-    en: `On your first visit, a consent window by Usercentrics asks which services we may use. Services in the category “Statistics” only load once you have agreed. At present these are {services}. The legal basis is your consent under Art. 6 (1) (a) GDPR and Section 25 (1) TDDDG.
+    en: `On your first visit, a consent window by Usercentrics asks which services we may use. These services only load once you have agreed: {services}. The legal basis is your consent under Art. 6 (1) (a) GDPR and Section 25 (1) TDDDG.
 
-Services in the category “Essential & functional technologies” are needed for the website to work and load without consent. The following section lists these services and the data they process. reCAPTCHA only loads after your consent in any case, see “Forms and inquiries”.
+Without consent, only what the website needs in order to work is loaded. The consent window currently lists {essential} as essential. The section “Services we use” shows which data each service processes.
 
 You can change or withdraw your choice at any time. Withdrawal applies to the future. On most pages you do this with the fingerprint button at the bottom of the screen, on this page with the button below this paragraph.`,
   },
