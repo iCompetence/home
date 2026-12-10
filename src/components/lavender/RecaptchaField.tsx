@@ -24,12 +24,19 @@ import { Button, siteHref } from '@/design-system';
  * withdrawal there takes the widget away again. The widget's answer travels
  * inside the form (`g-recaptcha-response`); `recaptchaAnswer` in
  * src/lib/tracking.ts reads it before a form is sent.
+ *
+ * Since 10.12.2026 the service sits in Usercentrics' category "Funktional"
+ * and needs consent there. The entries "gstatic.com" and "Google Fonts" are
+ * gone from Usercentrics: the site uses neither on its own, reCAPTCHA loads
+ * both (its files from www.gstatic.com, the font Roboto from
+ * fonts.gstatic.com), so its consent covers them. The privacy policy says so
+ * (lavender-legal.ts, "Formulare und Anfragen").
  */
 
 const SITE_KEY = '6LdI1S8sAAAAANG9NRRpioS8kVfZgn3wE5tRRY61';
 const SCRIPT_SRC = 'https://www.google.com/recaptcha/api.js?render=explicit&onload=__icRecaptchaReady';
-/** reCAPTCHA and gstatic.com (which it loads from) in Usercentrics, settings gRxSmB1lD. */
-const SERVICE_IDS = ['Hko_qNsui-Q', 'rJJjcVouoZ7'];
+/** The service reCAPTCHA in Usercentrics, settings gRxSmB1lD. */
+const SERVICE_ID = 'Hko_qNsui-Q';
 const EMAIL = 'info@icompetence.de';
 const PHONE = '+49 40 22636380';
 const PHONE_HREF = 'tel:+494022636380';
@@ -56,15 +63,15 @@ const within = <T,>(value: Promise<T> | T, ms: number) =>
 /**
  * What Usercentrics holds for the service reCAPTCHA: the visitor's choice
  * (true or false), or null where they have none.
- * - They have none while the service is filed as essential (as on
- *   09.12.2026). Usercentrics then reports "given" for everyone, which is no
+ * - They have none if the service is filed as essential (as it was until
+ *   10.12.2026). Usercentrics then reports "given" for everyone, which is no
  *   consent, and takes none through its API either.
- * - They have none when the service is not listed.
+ * - They have none if the service is not listed.
  * Without a choice the button at the form asks, and its click holds until the
  * page is loaded anew.
  */
 function choiceFrom(details: Details): boolean | null {
-  const service = details.services?.[SERVICE_IDS[0]];
+  const service = details.services?.[SERVICE_ID];
   if (!service || service.essential) return null;
   return service.consent?.given === true;
 }
@@ -143,11 +150,9 @@ function grant() {
     const cmp = await readyCmp();
     if (!cmp?.getConsentDetails || !cmp.updateServicesConsents || !cmp.saveConsents) return;
     try {
-      const details = await within(cmp.getConsentDetails(), 1500);
       // Only a service the visitor can choose takes a consent (see choiceFrom).
-      const ids = SERVICE_IDS.filter((id) => details.services?.[id] && !details.services[id].essential);
-      if (ids.length === 0) return;
-      await within(cmp.updateServicesConsents(ids.map((id) => ({ id, consent: true }))), 1500);
+      if (choiceFrom(await within(cmp.getConsentDetails(), 1500)) === null) return;
+      await within(cmp.updateServicesConsents([{ id: SERVICE_ID, consent: true }]), 1500);
       await within(cmp.saveConsents(), 1500);
     } catch {
       // Usercentrics did not take it: the click holds until the page is loaded anew.

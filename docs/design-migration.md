@@ -49,11 +49,15 @@ danach noch aufzuräumen ist:
   wenn es sich meldet (`readyCmp`, Events `UC_UI_INITIALIZED`, `UC_CONSENT`,
   `UC_UI_CMP_EVENT`). Ein neues Formular setzt `<RecaptchaField />` über `<FormError />` und
   prüft vor dem Senden `recaptchaAnswer(form)` (`submitNetlifyForm` tut das selbst). Kein
-  Formular lädt das Skript mehr direkt. In Usercentrics müssen „reCAPTCHA“ und „gstatic.com“
-  aus der essenziellen Kategorie in eine mit Einwilligung (Stefan). Bis dahin hat niemand
-  dort eine Wahl, also fragt jedes Formular über den Button, und der Klick gilt, bis die
-  Seite neu lädt. Die alten Blogseiten unter `public/blog/` haben statt ihres Formulars
-  einen Link auf die Kontaktseite, `contact-form.html` gibt es nicht mehr.
+  Formular lädt das Skript mehr direkt. In Usercentrics steht „reCAPTCHA“ seit 10.12.2026 in
+  der Kategorie „Funktional“ und braucht dort eine Einwilligung (Stefan). Die Einträge
+  „gstatic.com“ und „Google Fonts“ gibt es dort nicht mehr: Die Website nutzt beides nur
+  über reCAPTCHA (Dateien von `www.gstatic.com`, Schrift Roboto von `fonts.gstatic.com`),
+  die Datenschutzerklärung nennt es deshalb beim Dienst reCAPTCHA. Stünde der Dienst wieder
+  als essenziell da, hätte niemand eine Wahl; dann fragt jedes Formular über den Button, und
+  der Klick gilt, bis die Seite neu lädt. Die alten Blogseiten unter `public/blog/` haben
+  statt ihres Formulars einen Link auf die Kontaktseite, `contact-form.html` gibt es nicht
+  mehr.
 
 Aufräumen nach dem Livegang (eigener PR, bewusst nicht im Umzug, damit der Rückweg ein Revert
 bleibt):
