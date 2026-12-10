@@ -1,15 +1,12 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
-import Script from 'next/script';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowUpRight, Check, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { trackFormSuccess } from '@/lib/tracking';
+import { recaptchaAnswer, trackFormSuccess } from '@/lib/tracking';
 import { Button, FormError, FormField, TextAreaField, ValidatedForm, type ButtonVariant } from '@/design-system';
-
-const RECAPTCHA_SITE_KEY = '6LdI1S8sAAAAANG9NRRpioS8kVfZgn3wE5tRRY61';
-const RECAPTCHA_SRC = 'https://www.google.com/recaptcha/api.js?render=explicit';
+import { RecaptchaField } from './RecaptchaField';
 
 /**
  * "Book your initial consultation" (Figma: ConsultModal). Opens in place of
@@ -36,30 +33,13 @@ export function ConsultModal({
     if (open) setState('form');
   }, [open]);
 
-  // reCAPTCHA widget once the form is in the DOM and the script has loaded
-  // (it loads with the first opening).
-  useEffect(() => {
-    if (!open || state !== 'form') return;
-    const timer = setInterval(() => {
-      const g = (
-        window as unknown as {
-          grecaptcha?: { render?: (el: Element, o: object) => void };
-        }
-      ).grecaptcha;
-      const container = document.querySelector('[data-consult-recaptcha="true"]');
-      if (!g?.render || !container) return;
-      if (container.childElementCount === 0) {
-        g.render(container, { sitekey: RECAPTCHA_SITE_KEY, theme: 'light' });
-      }
-      clearInterval(timer);
-    }, 300);
-    return () => clearInterval(timer);
-  }, [open, state]);
-
   const onValidSubmit = async (
     form: HTMLFormElement,
     setFormError: (message: string | null) => void,
   ) => {
+    // Netlify rejects a submission without a solved reCAPTCHA.
+    const answer = recaptchaAnswer(form);
+    if (!answer) return setFormError(t(answer === null ? 'form.recaptcha.loadFirst' : 'form.recaptchaError'));
     setState('submitting');
     const params = new URLSearchParams();
     new FormData(form).forEach((value, key) => {
@@ -84,7 +64,6 @@ export function ConsultModal({
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      {open && <Script src={RECAPTCHA_SRC} strategy="afterInteractive" />}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[100] overflow-y-auto bg-black/70">
           {/* Centred while it fits, scrolls with the overlay when it does not. */}
@@ -162,7 +141,7 @@ export function ConsultModal({
                     requiredMark={false}
                     label={t('contact.form.message')}
                   />
-                  <div data-consult-recaptcha="true" data-netlify-recaptcha="true" />
+                  <RecaptchaField />
                   <FormError />
                   <Button type="submit" variant="primary" className="w-full" disabled={state === 'submitting'}>
                     {state === 'submitting' ? t('contact.form.submitting') : t('contact.form.submit')}

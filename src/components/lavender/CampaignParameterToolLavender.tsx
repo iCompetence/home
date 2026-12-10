@@ -5,7 +5,6 @@ import { NightNav } from './NightNav';
 import { NightPage } from './NightPage';
 import { TopicSection, useSeoFaq } from './TopicSection';
 import { useState } from 'react';
-import Script from 'next/script';
 import { ArrowUpRight, BarChart3, Clock, Link2, Users } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { previewRoute } from '@/lib/i18n-meta';
@@ -100,11 +99,6 @@ export default function CampaignParameterToolLavender() {
         />
       }
     >
-      <Script
-        src="https://www.google.com/recaptcha/api.js?render=explicit"
-        strategy="afterInteractive"
-      />
-
       <ProductHead
         breadcrumbLabel={t('lavender.common.breadcrumb')}
         breadcrumb={[
