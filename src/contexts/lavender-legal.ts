@@ -135,6 +135,15 @@ You can change or withdraw your choice at any time. Withdrawal applies to the fu
   // tpol.icompetence.de or Google, no cookie. The old pages under
   // public/blog/ loaded the container directly until 10.12.2026; they carry
   // no tag manager any more (Stefan: they exist for search engines only).
+  // Which data takes which way (11.12.2026): Stefan: only GA4 goes through
+  // the server today, that may change; the word "gefiltert" of his text is
+  // gone because nobody could say what is filtered. PostHog sends from the
+  // browser to eu.i.posthog.com and starts without a persistence option
+  // (container version 40), so its default holds: a cookie of 365 days plus
+  // local storage (posthog.com/docs/libraries/js/persistence, read
+  // 11.12.2026). The Usercentrics entry for PostHog names neither (point 6
+  // of the feedback), hence the sentence here. Change it when the container
+  // sends another service through the server or PostHog's setup changes.
   'privacyPolicy.tagManager.title': {
     de: `Serverseitiges Tag-Management`,
     en: `Server-side tag management`,
@@ -144,7 +153,7 @@ You can change or withdraw your choice at any time. Withdrawal applies to the fu
 
 **Funktionsweise und Zweck:** Der Tag-Container (Google Tag Manager) lädt erst, wenn du ihm im Einwilligungsfenster zugestimmt hast. Dein Browser holt ihn dann über unsere eigene Adresse tpol.icompetence.de von einem Server, den Addingwell in der Europäischen Union betreibt. Ohne deine Einwilligung wird der Container nicht geladen. Das Tag-Management selbst setzt keine Cookies und wertet dein Verhalten nicht aus. Es liest die Auswahl, die du im Einwilligungsfenster getroffen hast, und gibt Analyse- und Marketing-Dienste danach frei oder hält sie zurück.
 
-Die Tags eines Dienstes lösen nur aus, wenn du auch diesem Dienst zugestimmt hast. Die Nutzungsdaten gehen dann gefiltert über unseren Server bei Addingwell an den jeweiligen Anbieter, zum Beispiel an Google Analytics.
+Die Tags eines Dienstes lösen nur aus, wenn du auch diesem Dienst zugestimmt hast. Die Daten für Google Analytics gehen dann über unseren Server bei Addingwell an Google. PostHog erhält seine Daten direkt aus deinem Browser. Es speichert nach deiner Einwilligung ein Cookie mit einer Laufzeit von 365 Tagen und legt weitere Daten im lokalen Speicher deines Browsers ab.
 
 **Daten beim Laden des Containers:** Um die Container-Datei auszuliefern, verarbeiten die Server von Addingwell kurzzeitig Verbindungsdaten: IP-Adresse, Zeitpunkt, die angeforderte Datei und technische Angaben deines Browsers wie den User-Agent. Ohne deine Einwilligung gehen diese Verbindungsdaten nicht an Dritte wie Google.
 
@@ -159,7 +168,7 @@ Bei Wartung und Support lässt sich ein Zugriff der Google LLC aus den USA nicht
 
 **How it works and what it is for:** The tag container (Google Tag Manager) only loads once you have agreed to it in the consent window. Your browser then fetches it through our own address tpol.icompetence.de from a server that Addingwell operates in the European Union. Without your consent the container is not loaded. The tag management itself does not set cookies and does not analyze your behavior. It reads the choice you made in the consent window and releases or holds back analytics and marketing services accordingly.
 
-The tags of a service only fire if you have agreed to that service as well. The usage data then goes, filtered, through our server at Addingwell to the respective provider, for example Google Analytics.
+The tags of a service only fire if you have agreed to that service as well. The data for Google Analytics then goes through our server at Addingwell to Google. PostHog receives its data directly from your browser. Once you have consented, it stores a cookie that lasts 365 days and keeps further data in your browser's local storage.
 
 **Data when the container loads:** To deliver the container file, Addingwell's servers briefly process connection data: IP address, time, the file requested, and technical details of your browser such as the user agent. Without your consent, this connection data is not passed on to third parties such as Google.
 
