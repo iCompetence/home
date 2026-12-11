@@ -2874,7 +2874,7 @@ export const translations: Translations = {
   'lavender.services.data.engineering.label': { en: 'Data Engineering', de: 'Data Engineering' },
   'lavender.services.data.engineering.desc': {
     en: 'Reliable pipelines, governed warehouses, and the plumbing that makes analytics and AI dependable.',
-    de: 'Zuverlässige Pipelines, governte Data Warehouses und die Infrastruktur, die Analytics und KI verlässlich macht.'
+    de: 'Stabile Pipelines, Data Warehouses mit klarer Governance und die Infrastruktur, die Analytics und KI verlässlich macht.'
   },
   'lavender.services.data.analytics.label': { en: 'Analytics', de: 'Analytics' },
   'lavender.services.data.analytics.desc': {
