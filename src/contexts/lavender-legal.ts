@@ -11,9 +11,10 @@
  * build where Usercentrics cannot load. {services} and {essential} in the
  * consent section are filled from that snapshot: the services that need
  * consent and those filed as essential. The text names no category, so the
- * services can be regrouped in Usercentrics without a change here (10.12.2026:
- * "Statistik", "Marketing" with Google Ads, "Funktional" with reCAPTCHA,
- * "Essenziell"). Change the text when hosting, forms or consent change.
+ * services can be regrouped in Usercentrics without a change here (11.12.2026:
+ * "Statistik", "Funktional" with reCAPTCHA, "Essenziell"; the entry "Google
+ * Ads" and its category "Marketing" left that day, the site fires no Ads
+ * tag). Change the text when hosting, forms or consent change.
  *
  * What reCAPTCHA loads besides its own script is named in the forms section,
  * measured on 10.12.2026 in its frame (www.google.com/recaptcha/api2/anchor):
@@ -135,6 +136,22 @@ You can change or withdraw your choice at any time. Withdrawal applies to the fu
   // tpol.icompetence.de or Google, no cookie. The old pages under
   // public/blog/ loaded the container directly until 10.12.2026; they carry
   // no tag manager any more (Stefan: they exist for search engines only).
+  // What the services list does not say (11.12.2026): the Usercentrics
+  // entries are templates that cannot be edited there (Stefan). PostHog
+  // starts without a persistence option (container version 40), so its
+  // default holds: a cookie of 365 days plus local storage
+  // (posthog.com/docs/libraries/js/persistence, read 11.12.2026). Its entry
+  // names neither (point 6 of the feedback), hence the sentence here. Change
+  // it when PostHog's setup changes.
+  // GA4 keeps user and event data for 14 months (Stefan, 11.12.2026), while
+  // its entry only says "bis zu 50 Monate" (point 4). The setting covers
+  // user-level and event-level data, not the aggregated reports
+  // (support.google.com/analytics/answer/7667196, read 11.12.2026), so the
+  // sentence names the setting and promises no deletion of everything.
+  // Stefan's sentence on the way the usage data takes ("gefiltert über
+  // unseren Server bei Addingwell an den jeweiligen Anbieter") is gone since
+  // 11.12.2026, on his wish: only GA4 goes through the server today, that
+  // may change, and a sentence that names the services would not stay true.
   'privacyPolicy.tagManager.title': {
     de: `Serverseitiges Tag-Management`,
     en: `Server-side tag management`,
@@ -144,7 +161,7 @@ You can change or withdraw your choice at any time. Withdrawal applies to the fu
 
 **Funktionsweise und Zweck:** Der Tag-Container (Google Tag Manager) lädt erst, wenn du ihm im Einwilligungsfenster zugestimmt hast. Dein Browser holt ihn dann über unsere eigene Adresse tpol.icompetence.de von einem Server, den Addingwell in der Europäischen Union betreibt. Ohne deine Einwilligung wird der Container nicht geladen. Das Tag-Management selbst setzt keine Cookies und wertet dein Verhalten nicht aus. Es liest die Auswahl, die du im Einwilligungsfenster getroffen hast, und gibt Analyse- und Marketing-Dienste danach frei oder hält sie zurück.
 
-Die Tags eines Dienstes lösen nur aus, wenn du auch diesem Dienst zugestimmt hast. Die Nutzungsdaten gehen dann gefiltert über unseren Server bei Addingwell an den jeweiligen Anbieter, zum Beispiel an Google Analytics.
+Die Tags eines Dienstes lösen nur aus, wenn du auch diesem Dienst zugestimmt hast. PostHog speichert nach deiner Einwilligung ein Cookie mit einer Laufzeit von 365 Tagen und legt weitere Daten im lokalen Speicher deines Browsers ab. In Google Analytics haben wir die Aufbewahrung von Daten zu einzelnen Nutzern und Ereignissen auf 14 Monate eingestellt.
 
 **Daten beim Laden des Containers:** Um die Container-Datei auszuliefern, verarbeiten die Server von Addingwell kurzzeitig Verbindungsdaten: IP-Adresse, Zeitpunkt, die angeforderte Datei und technische Angaben deines Browsers wie den User-Agent. Ohne deine Einwilligung gehen diese Verbindungsdaten nicht an Dritte wie Google.
 
@@ -159,7 +176,7 @@ Bei Wartung und Support lässt sich ein Zugriff der Google LLC aus den USA nicht
 
 **How it works and what it is for:** The tag container (Google Tag Manager) only loads once you have agreed to it in the consent window. Your browser then fetches it through our own address tpol.icompetence.de from a server that Addingwell operates in the European Union. Without your consent the container is not loaded. The tag management itself does not set cookies and does not analyze your behavior. It reads the choice you made in the consent window and releases or holds back analytics and marketing services accordingly.
 
-The tags of a service only fire if you have agreed to that service as well. The usage data then goes, filtered, through our server at Addingwell to the respective provider, for example Google Analytics.
+The tags of a service only fire if you have agreed to that service as well. Once you have consented, PostHog stores a cookie that lasts 365 days and keeps further data in your browser's local storage. In Google Analytics we have set the retention of data on individual users and events to 14 months.
 
 **Data when the container loads:** To deliver the container file, Addingwell's servers briefly process connection data: IP address, time, the file requested, and technical details of your browser such as the user agent. Without your consent, this connection data is not passed on to third parties such as Google.
 
