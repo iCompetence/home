@@ -11,9 +11,10 @@
  * build where Usercentrics cannot load. {services} and {essential} in the
  * consent section are filled from that snapshot: the services that need
  * consent and those filed as essential. The text names no category, so the
- * services can be regrouped in Usercentrics without a change here (10.12.2026:
- * "Statistik", "Marketing" with Google Ads, "Funktional" with reCAPTCHA,
- * "Essenziell"). Change the text when hosting, forms or consent change.
+ * services can be regrouped in Usercentrics without a change here (11.12.2026:
+ * "Statistik", "Funktional" with reCAPTCHA, "Essenziell"; the entry "Google
+ * Ads" and its category "Marketing" left that day, the site fires no Ads
+ * tag). Change the text when hosting, forms or consent change.
  *
  * What reCAPTCHA loads besides its own script is named in the forms section,
  * measured on 10.12.2026 in its frame (www.google.com/recaptcha/api2/anchor):
